@@ -213,6 +213,24 @@ At Wayleadr, I diagnosed dashboard latency by measurement: warm Lambda invocatio
 At Wayleadr, keeping the Aurora connection warm brought warm p90 from 770 ms to 408 ms, with p50 at 37–49 ms.
 At Wayleadr, I moved dashboard aggregation from the browser into SQL view endpoints.
 
+At Wayleadr, I am leading the replacement of the App-Key, a shared API key that our web servers, backend services and three mobile apps all sent.
+At Wayleadr, I traced every holder of the shared App-Key and every route the key alone opened.
+At Wayleadr, I wrote up the options for replacing the shared App-Key, and the team chose one.
+At Wayleadr, the App-Key replacement gives each server and each mobile app its own key, so one can be withdrawn without touching the others.
+At Wayleadr, I built one shared App-Key check for seven services: a Python package for the Python services and a module in the Rails platform.
+At Wayleadr, the shared App-Key check compares keys in constant time.
+At Wayleadr, the shared App-Key check logs the name of the key a request matched, never its value.
+At Wayleadr, I am rolling the per-holder App-Keys out in steps, each with a written rollback.
+At Wayleadr, I check each App-Key rollout step against production logs.
+At Wayleadr, the services accept the shared App-Key until each holder sends its own, so no response has changed during the rollout.
+At Wayleadr, I moved the web app's session-signing secrets out of the source code into AWS Secrets Manager.
+
+At Wayleadr, I fixed server-side request forgery in our web servers, where a visitor could choose the host a server called.
+At Wayleadr, I made SMS gate-opening accept only messages that Vonage signed.
+At Wayleadr, I built a lockout for SMS gate codes: 5 wrong codes in 15 minutes refuse the sender for 15 minutes.
+At Wayleadr, I fixed a customer's Genetec permit-list download, which timed out at API Gateway's 29-second limit.
+At Wayleadr, after my Genetec permit-list fix, the first permit list held 1,561 permits and built in 5.7 s.
+
 At Flourish Software (Jan 2025–Jan 2026), my title was Backend Engineer.
 At Flourish, I worked on a regulatory compliance platform.
 At Flourish, the platform served 1,000+ licensed facilities across multiple US states.
