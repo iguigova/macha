@@ -15,8 +15,10 @@
 # the one-year token `claude setup-token` prints.
 #
 # A run is sent when digest_mail.py rewrote .claude/digest/<name>.last during
-# it; any other end (no server command, an expired login, a refused password,
-# a failed claude) opens one journal note naming the run's last
+# it, and quiet when it found nothing to mail and said so in a line
+# "Nothing to send: <reason>", with no "Not sent:" line; both exit 0. Any
+# other end (no server command, an expired login, a refused password, a
+# failed claude) opens one journal note naming the run's last
 # "Not sent: <reason>" line, or its last line when it printed none. The run
 # appends to .claude/digest/<name>.log.
 #
@@ -35,7 +37,7 @@ ROOT=$(cd "$HERE/../.." && pwd)
 STATE="$ROOT/.claude/digest"
 # The session rules ask for a journal entry, an audit and a question dialog;
 # a timer run has no one to answer, and this script records its outcome.
-UNATTENDED="This run is unattended, started by digest.sh from a systemd timer: nobody reads its reply until later and nobody can approve a call. Every run sends: an earlier send, the stamp file included, is no reason to stop. Read files with the Read tool; Bash runs only the commands the skill names. Write no journal entry, run no audit, and ask nothing. A run that stops before sending ends its reply with one line \"Not sent: <reason>\", which digest.sh quotes in the note it opens."
+UNATTENDED="This run is unattended, started by digest.sh from a systemd timer: nobody reads its reply until later and nobody can approve a call. Every run sends: an earlier send, the stamp file included, is no reason to stop. Read files with the Read tool; Bash runs only the commands the skill names. Write no journal entry, run no audit, and ask nothing. A run that stops before sending ends its reply with one line \"Not sent: <reason>\", which digest.sh quotes in the note it opens; a run the skill says sends nothing ends it with one line \"Nothing to send: <reason>\"."
 
 unit_dir() { echo "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"; }
 
@@ -94,7 +96,7 @@ install_units() {
 
 run_digest() {
   local name=$1 log="$STATE/$1.log" stamp="$STATE/$1.last"
-  local cfg mark rc=0 last start cmd secret tools=()
+  local cfg mark rc=0 last quiet start cmd secret tools=()
   cfg=$(mktemp); mark=$(mktemp); trap 'rm -f "$cfg" "$mark"' RETURN
   cd "$ROOT" || return 1
   mkdir -p "$STATE" "$ROOT/digest/$name" || return 1
@@ -123,6 +125,10 @@ run_digest() {
     echo "== sent: $(cat "$stamp")" >> "$log"; return 0
   fi
   last=$(tail -n +"$start" "$log" | grep '^Not sent: ' | tail -n 1)
+  quiet=$(tail -n +"$start" "$log" | grep '^Nothing to send: ' | tail -n 1)
+  if [[ $rc -eq 0 && -z "$last" && -n "$quiet" ]]; then
+    echo "== quiet: $quiet" >> "$log"; return 0
+  fi
   [[ -n "$last" ]] || last=$(tail -n +"$start" "$log" | grep -v '^[[:space:]]*$' | grep -v '^== ' | tail -n 1)
   echo "== not sent (claude exit $rc)" >> "$log"
   env -u CLAUDE_CODE_SESSION_ID "${JOURNAL:-$HOME/.claude/scripts/journal.sh}" \
@@ -154,6 +160,9 @@ while [[ $# -gt 0 ]]; do [[ "$1" == --mcp-config ]] && cp "$2" "$FX/mcp"; shift;
 case "$FAKE" in
   send) sleep 1; echo "2026-11-08 07:00 -0700 sent: Feed title" > ".claude/digest/$NAME.last" ;;
   wall) echo "Not sent: LinkedIn login wall; run playwright_login.sh"; echo "Nothing changed state."; exit 0 ;;
+  quiet) echo "Nothing to send: 4 new postings, none fits"; exit 0 ;;
+  both) echo "Nothing to send: none fits"; echo "Not sent: the mail login was refused"; exit 0 ;;
+  quietfail) echo "Nothing to send: none fits"; exit 3 ;;
 esac
 EOF
   printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$@" > "$FX/journal"\n' > "$fx/bin/journal"
@@ -191,6 +200,18 @@ EOF
   tap_is "a run that did not send exits 1" "$?" 1
   tap_is "its note names the digest and the run's Not sent line, not its last line" \
     "$(grep -c 'web digest not sent — .*login wall' "$fx/journal")$(grep -c 'Nothing changed' "$fx/journal")" 10
+
+  rm -f "$fx/journal"
+  go quiet web
+  tap_is "a run with nothing to send exits 0 and opens no note" "$?$( [[ -e $fx/journal ]] && echo note)" 0
+  tap_is "the log records the quiet day and its reason" "$(tail -n 1 "$fx/repo/.claude/digest/web.log")" \
+    "== quiet: Nothing to send: 4 new postings, none fits"
+  go both web
+  tap_is "a Not sent line outweighs a Nothing to send line, and notes it" \
+    "$?$(grep -c 'mail login was refused' "$fx/journal")" 11
+  rm -f "$fx/journal"
+  go quietfail web
+  tap_is "a failed claude notes, whatever it printed" "$?$(grep -c 'claude exit 3' "$fx/journal")" 11
 
   rm -f "$fx/journal" "$fx/args"; server no-such-command-here
   go send web

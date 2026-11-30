@@ -50,8 +50,7 @@ and fit the profile, ranked, so the user applies while few others have.
 5. **Compose** `digest/jobs/<date>.json` (`digest_mail.py --help`):
    - **title** — the top posting as one sentence with a verb, naming the
      company and the work, such as `Tailscale is hiring a security
-     engineer, remote from Canada`; with none kept, `No new niche
-     posting fits today`.
+     engineer, remote from Canada`.
    - **subtitle** — `<boards> niche companies found and read <date>:
      <new> new postings, <kept> fit`, and each board that failed, by
      name.
@@ -73,3 +72,10 @@ and fit the profile, ranked, so the user applies while few others have.
    ```
    A refusal is reported as it prints, and nothing is retried; the
    postings stay new for the next run.
+
+   With no posting kept, nothing is composed or mailed: the run marks the
+   postings seen and ends its reply with one line
+   `Nothing to send: <new> new postings, none fits`.
+   ```bash
+   .claude/scripts/board_watch.py mark digest/jobs/<date>-postings.json --seen digest/jobs/seen.tsv
+   ```

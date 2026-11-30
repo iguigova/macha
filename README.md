@@ -143,8 +143,9 @@ from the profile's interests, reads their boards through
 `board_watch.py`, keeps the postings first seen since its last send
 and posted in the last 14 days, checks each at its source as
 `/job:apply` does, and mails the ones that fit, ranked as `/job:apply`'s shortlist, each with the profile facts it
-fits and its gaps. A posting is marked seen only after a send, so a failed
-send leaves it for the next morning.
+fits and its gaps. A posting is marked seen after a send, or on a morning
+none fits, when nothing is mailed; a failed send leaves it for the next
+morning.
 
 `.claude/scripts/digest.sh install <name>…` enables the systemd user timer
 `digest@<name>.timer`, which runs the skill at 07:00 each day, headless,
@@ -153,7 +154,8 @@ and catches up on a missed morning. A timer reads no shell profile, so
 into the service's PATH; a new node version is followed by `install`
 again. A run authenticates with the one-year token `claude setup-token`
 prints, saved as `.secrets/claude-oauth-token`, mode 600, and with the
-saved login while that file is absent. A run that sends nothing opens a
+saved login while that file is absent. A run whose skill found nothing
+to mail logs a quiet day; any other run that sends nothing opens a
 journal note naming why; `.claude/digest/<name>.log` holds each run, and
 `digest.sh status` shows each timer and each last send.
 
