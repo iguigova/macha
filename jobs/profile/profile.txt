@@ -432,6 +432,7 @@ My other articles: "Efficiently accumulate Sliding Window Percentage Changes of 
 I have mentored junior engineers.
 I have mentored experienced engineers.
 I have coordinated cross-team development across backend, frontend and integration teams.
+I have worked closely with product managers and designers.
 I mentored high school students through the Microsoft TEALS program (Sep 2022–Jun 2023).
 Through TEALS, I built sustainable CS curricula.
 I hold a TEALS 2022-23 Volunteer Badge from Microsoft.
