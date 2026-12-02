@@ -264,6 +264,9 @@ These add to the credo voice, for every sentence written for an employer.
 - The user's work is stated, and the reader draws its link to the
   posting. A sentence that draws the link for them, framing the
   employer's problem as like one the user had, is too cute, and is cut.
+- Not chatty: each sentence states one fact plainly, with no lead-in,
+  aside or clause that explains it, as the liked cover letter in
+  `~/.claude/skills/voice/cases.json` does.
 - Each sentence, other than the role and the closing that Application
   formats fixes, tells the hiring manager for this posting something
   about the user's work they would weigh; a slogan, a verdict on the
