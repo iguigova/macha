@@ -1,28 +1,20 @@
-# Macha
+# macha
 
-Job applications from one profile of facts, run through Claude Code.
+Job applications from one profile of facts, run through Claude Code:
+nothing is made up, the profile learns from every application, and no
+application is sent without two yeses.
+
+Live at [iguigova.github.io/macha](https://iguigova.github.io/macha/): it
+reads the profile from this repo and finds its work facts by a word from a
+posting.
+
+## How it works
+
 `jobs/profile/` is the single source of truth: every resume, cover letter
-and form answer is generated from it for the job at hand.
-
-## Setup
-
-```bash
-claude mcp add --scope user --transport stdio playwright -- npx -y @playwright/mcp \
-  --isolated --storage-state ~/.config/playwright-mcp/state.json
-cd ~/src/oceanhue/macha && claude
-```
-
-The skills live in `.claude/skills/` and load when Claude Code starts
-in this directory. The steps `/job:apply` names, from picking a queued
-posting to closing its note, live in `.claude/skills/job:apply/steps.md`.
-
-Each session's browser starts from the logins saved in the file that
-`~/.claude.json` passes the playwright server as `--storage-state`. A site
-that needs one (LinkedIn, an ATS) is logged into with
-`~/.claude/scripts/playwright_login.sh <login-url>`, which saves the login
-for every later session.
-
-## Skills
+and form answer is generated from it for the job at hand. The skills live
+in `.claude/skills/` and load when Claude Code starts in this directory.
+The steps `/job:apply` names, from picking a queued posting to closing its
+note, live in `.claude/skills/job:apply/steps.md`.
 
 ```
 /job:apply [<job-url> | <id>] # apply to one job; no argument takes the oldest queued one
@@ -161,8 +153,42 @@ journal note naming why; `.claude/digest/<name>.log` holds each run, and
 
 ## The page
 
-https://iguigova.github.io/macha/ shows what macha does. `index.html` and
-`demo/` are the page: it reads `jobs/profile/profile.txt` and the news
-digest's `sources.tsv` from this repo as it loads, finds the profile's
-work facts by a word from a posting, and lists the outlets. `.nojekyll`
-has Pages serve the repo as it is, `.claude/` included.
+`index.html` and `demo/` are the page: it reads `jobs/profile/profile.txt`
+and the news digest's `sources.tsv` from this repo as it loads, finds the
+profile's work facts by a word from a posting, and lists the outlets.
+`.nojekyll` has Pages serve the repo as it is, `.claude/` included.
+
+## Use it
+
+macha runs on [dotclaude](https://github.com/iguigova/dotclaude), the
+Claude Code setup at `~/.claude`: its journal, notes and commit scripts
+are the `~/.claude/scripts/` this README names. With that in place, add
+the browser server and start Claude Code in your clone:
+
+```bash
+claude mcp add --scope user --transport stdio playwright -- npx -y @playwright/mcp \
+  --isolated --storage-state ~/.config/playwright-mcp/state.json
+cd macha && claude
+```
+
+Then replace `jobs/profile/profile.txt` with your own facts, one per line.
+
+Each session's browser starts from the logins saved in the file that
+`~/.claude.json` passes the playwright server as `--storage-state`. A site
+that needs one (LinkedIn, an ATS) is logged into with
+`~/.claude/scripts/playwright_login.sh <login-url>`, which saves the login
+for every later session.
+
+## Edges
+
+- It runs in Claude Code, with a person at both approvals. It never sends
+  an application on its own.
+- A site behind a login stops the run until you log in once. The login is
+  saved for every later run.
+- LinkedIn's feed carries no post IDs, so a digest item links to its
+  author's recent posts.
+- Reddit isn't a source: its API needs Reddit's approval first.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
