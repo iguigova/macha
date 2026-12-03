@@ -3,6 +3,12 @@
 Job applications for one person, generated from `jobs/profile/profile.txt`.
 README.md states the skills and how the profile changes.
 
+The goal is a job offer for interesting work. Every step serves it. A
+document gives the hiring manager reasons to hire. A question to the user
+asks only what would change what an employer reads. A check guards only
+what could cost an application. Detail that serves none of these is left
+out.
+
 - Facts about the user live only in `profile.txt`, and who the user is
   in `~/.claude/credo.md`. Read them there; never copy a fact into
   another file.
