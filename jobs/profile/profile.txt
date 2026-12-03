@@ -173,6 +173,9 @@ At Wayleadr, I built our project's Claude Code tooling.
 At Wayleadr, our Claude Code skills and commands wrap tested scripts behind a selftest gate.
 At Wayleadr, our Claude Code tooling keeps a session journal written by one script.
 At Wayleadr, our Claude Code tooling has Jira and Confluence access.
+At Wayleadr, my teammates use the Claude Code tooling I built.
+I give a repeated step to a tested script, not to the model.
+At Wayleadr, I built the CI/CD for our RAG platform: tests gate each OIDC deploy to staging and production, and each pull request gets its own preview stack.
 At Wayleadr, I run code audits as parallel read-only subagents.
 I use MCP servers with Claude Code every day, such as Playwright, Jira and Confluence.
 
