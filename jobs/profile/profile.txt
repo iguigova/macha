@@ -207,6 +207,7 @@ At Wayleadr, my AMAG REST client retries rate-limited calls, honouring Retry-Aft
 At Wayleadr, I put the key checks of incoming partner webhooks into one shared check.
 At Wayleadr, every refused partner-webhook call is logged, counted and alarmed.
 At Wayleadr, I built a Flash/ParkWhiz access-control integration.
+At Wayleadr, I work directly with partners' engineers on access-control integrations.
 
 At Wayleadr, I added observability to the occupancy pipeline.
 At Wayleadr, I routed the occupancy pipeline's CloudWatch alarms to Slack.
