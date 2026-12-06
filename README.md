@@ -62,8 +62,8 @@ The profile is a set of single facts, one per line, in
 and application answers. How a line's qualifiers are read is stated in
 `.claude/skills/job:apply/steps.md` (Evidence).
 Who the user is and how they work lives in `~/.claude/credo.md`, which the
-global CLAUDE.md loads in every project. The application voice and formats
-live in `/job:apply`. A fact appears once: a change updates its line,
+global CLAUDE.md loads in every project. The Job application voice and
+the application formats live in `/job:apply`. A fact appears once: a change updates its line,
 never adds a second version. `/job:apply` asks for each fact a job weighs
 that the profile lacks, and writes the answers and corrections at once.
 Every change is committed through `~/.claude/scripts/tooling_commit.sh`,

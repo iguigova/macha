@@ -2,6 +2,7 @@
 name: job:apply
 description: Apply to one job, from its link or the queue; an empty queue is filled by a search first
 argument-hint: "[<job-url> | <job-id> | reply <job-id> <what happened>]   (default: the oldest queued job)"
+voice: Job application voice
 allowed-tools: mcp__playwright__*, WebSearch, WebFetch, Bash(curl *), Bash(jq *), Read, Write, Edit, Bash(google-chrome *), Bash(pdfinfo *), Bash(pdftotext *), Bash(pdftoppm *), Bash(test *), Bash(exit *), Bash(~/.claude/scripts/tooling_commit.sh *), Bash(~/.claude/scripts/journal.sh *), Bash(~/.claude/scripts/journal_queue.sh *), Bash(.claude/scripts/job_board.sh *), Bash(.claude/scripts/job_log.py *), Bash(.claude/scripts/profile_lint.sh *), Bash(.claude/scripts/apply_mail.py *), Agent, AskUserQuestion
 ---
 
@@ -21,7 +22,7 @@ browser is freed for the next session.
    closed: close its note (step 9) and stop.
 
 3. **Draft.** Write three things, each from profile facts only and each
-   following the credo voice and the application voice below:
+   following My voice in the credo and the Job application voice below:
    - **Gap analysis** — each requirement, paired with the fact that meets
      it or marked as a gap with how the user would close it. Flag pay or a
      location rule that conflicts with the profile.
@@ -102,7 +103,7 @@ browser is freed for the next session.
    A posting at a company whose board lists about 30 postings or fewer,
    where the posting or the post that led to it names a person or an
    address to write to, also gets a direct note: three to five sentences
-   to that person in the application voice, naming the role and the one
+   to that person in the Job application voice, naming the role and the one
    project of the letter that matches it best, in `out/note.txt`, with
    the resume PDF attached, through Check the voice. Step 7 shows it through
    `.claude/scripts/apply_mail.py --dry-run` beside the form.
@@ -250,9 +251,9 @@ source, board size, location rule, pay, first posted, how it hires, and the appl
 count where a listing shows one, such as LinkedIn's "Over 100
 applicants".
 
-## Application voice
+## Job application voice
 
-These add to the credo voice, for every sentence written for an employer.
+These add to My voice in the credo, for every sentence written for an employer.
 
 - Everything written for an employer has one goal: to give the hiring
   manager reasons to hire the user. Each document is read whole against
