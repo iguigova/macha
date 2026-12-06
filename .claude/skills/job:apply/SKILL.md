@@ -283,10 +283,11 @@ These add to the credo voice, for every sentence written for an employer.
 
 ## Application formats
 
-- **Cover letter** — one page at most. Flow: the role and the project
-  closest to it, then one more at most, each told through the problem
-  and what the user decided, which the resume has no room for; no
-  sentence restates a resume bullet. Then the gaps stated honestly with
+- **Cover letter** — one page at most. Flow: the role, then the user's
+  strongest work for this posting, one project or two, each stated as
+  what the user built or led and what made it matter: its scale, its
+  stakes or its result. The steps taken along the way are left out, and
+  no sentence restates a resume bullet. Then the gaps stated honestly with
   how the user would close them, then "Thank you for your time and
   consideration."
 - **Screening answer** — 3–5 sentences stating what the user built.

@@ -50,7 +50,9 @@ answer and the direct note, is read against My voice in the credo and
 Application voice in `/job:apply`'s SKILL.md, and one that fails is
 rewritten or cut before it is shown. The letter then passes the `voice`
 skill, a reviewer that did not write it, handed Application voice as the
-other voice section and the posting's text as the reader; it is shown
+other voice section by its path and heading,
+`~/src/oceanhue/macha/.claude/skills/job:apply/SKILL.md#Application voice`,
+never a paraphrase, and the posting's text as the reader; it is shown
 with what the reviewer flagged and how each was fixed.
 
 ## Render the PDFs
