@@ -257,7 +257,8 @@ These add to the credo voice, for every sentence written for an employer.
 - Everything written for an employer has one goal: to give the hiring
   manager reasons to hire the user. Each document is read whole against
   it, as well as sentence by sentence. An honest letter that gives no
-  reason to hire fails.
+  reason to hire fails. So does a paragraph of steps with no stakes and
+  no result, however well each sentence sounds.
 - Once a document is written, it is read again whole, asking whether it
   could do better at that goal. If it could, it is rewritten and read
   again, until the answer is no.
