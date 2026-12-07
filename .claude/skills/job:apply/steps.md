@@ -47,12 +47,12 @@ the profile.
 
 Every sentence written for an employer, the letter, each free-form
 answer and the direct note, is read against My voice in the credo and
-Job application voice in `/job:apply`'s SKILL.md, and one that fails is
-rewritten or cut before it is shown. The letter then passes the `voice`
-skill, a reviewer that did not write it, handed the posting's text as
-the reader; the Job application voice reaches it from job:apply's
-frontmatter. It is shown with what the reviewer flagged and how each was
-fixed.
+the Job application voice, `.claude/voices/job-application.md`, and one
+that fails is rewritten or cut before it is shown. Each then passes the
+`voice` skill, a reviewer that did not write it, handed the text and the
+posting's text as the reader; the reviewer finds the Job application
+voice itself, from job:apply's frontmatter. Each is shown with what the
+reviewer flagged and how each was fixed.
 
 ## Render the PDFs
 
@@ -94,7 +94,7 @@ fact to a line. A profile line states what the user has done, knows or
 is, and is one an application could use; a lack, or a remark that says
 nothing about the work, is never written. Each goes where it belongs: a
 fact about the user in `profile.txt`, a rule for
-application writing under Job application voice in `/job:apply`, and any
+application writing in `.claude/voices/job-application.md`, and any
 other writing preference in `~/.claude/credo.md`. A fact never appears
 twice, and one that contradicts another line is asked about, never
 written beside it. A place, a date or a qualifier such as "professional"

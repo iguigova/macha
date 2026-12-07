@@ -2,7 +2,7 @@
 name: painpoints:digest
 description: Email the user a ranked list of problems people asked for help with this week on Stack Exchange's life sites, with what technology could do about each
 argument-hint: "(no arguments: it reads the last seven days of questions)"
-allowed-tools: Read, Write, Edit, Bash(date *), Bash(.claude/scripts/stackexchange_fetch.py *), Bash(.claude/scripts/digest_mail.py *)
+allowed-tools: Read, Write, Edit, Bash(date *), Bash(.claude/scripts/stackexchange_fetch.py *), Bash(.claude/scripts/digest_mail.py *), Bash(digest_mail.py *)
 ---
 
 Mail the problems people are asking strangers to help them with, ranked

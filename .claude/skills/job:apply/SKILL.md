@@ -2,8 +2,8 @@
 name: job:apply
 description: Apply to one job, from its link or the queue; an empty queue is filled by a search first
 argument-hint: "[<job-url> | <job-id> | reply <job-id> <what happened>]   (default: the oldest queued job)"
-voice: Job application voice
-allowed-tools: mcp__playwright__*, WebSearch, WebFetch, Bash(curl *), Bash(jq *), Read, Write, Edit, Bash(google-chrome *), Bash(pdfinfo *), Bash(pdftotext *), Bash(pdftoppm *), Bash(test *), Bash(exit *), Bash(~/.claude/scripts/tooling_commit.sh *), Bash(~/.claude/scripts/journal.sh *), Bash(~/.claude/scripts/journal_queue.sh *), Bash(.claude/scripts/job_board.sh *), Bash(.claude/scripts/job_log.py *), Bash(.claude/scripts/profile_lint.sh *), Bash(.claude/scripts/apply_mail.py *), Agent, AskUserQuestion
+voice: job-application
+allowed-tools: mcp__playwright__*, WebSearch, WebFetch, Bash(curl *), Bash(jq *), Read, Write, Edit, Bash(google-chrome *), Bash(pdfinfo *), Bash(pdftotext *), Bash(pdftoppm *), Bash(test *), Bash(exit *), Bash(~/.claude/scripts/tooling_commit.sh *), Bash(~/.claude/scripts/journal.sh *), Bash(~/.claude/scripts/journal_queue.sh *), Bash(journal_queue.sh *), Bash(.claude/scripts/job_board.sh *), Bash(job_board.sh *), Bash(.claude/scripts/job_log.py *), Bash(.claude/scripts/profile_lint.sh *), Bash(.claude/scripts/apply_mail.py *), Agent, AskUserQuestion
 ---
 
 Apply to one job: $ARGUMENTS. Read `.claude/skills/job:apply/steps.md`
@@ -22,7 +22,8 @@ browser is freed for the next session.
    closed: close its note (step 9) and stop.
 
 3. **Draft.** Write three things, each from profile facts only and each
-   following My voice in the credo and the Job application voice below:
+   following My voice in the credo and the Job application voice,
+   `.claude/voices/job-application.md`:
    - **Gap analysis** — each requirement, paired with the fact that meets
      it or marked as a gap with how the user would close it. Flag pay or a
      location rule that conflicts with the profile.
@@ -30,8 +31,10 @@ browser is freed for the next session.
    - **Cover letter** — in the cover-letter format below.
 
    Then read both as the hiring manager for this role would, and revise
-   before showing them: the closest match to the role leads. Then Check
-   the voice of the letter. Then Ask for what the profile lacks.
+   before showing them: the closest match to the role leads; when either
+   could still do better at giving reasons to hire, revise and read it
+   again. Then Check the voice of the letter. Then Ask for what the
+   profile lacks.
 
 4. **PAUSE — review the drafts.** Show all three, then `AskUserQuestion`:
    "Approve, revise, or skip {Company} — {Role}?" with options "Approve —
@@ -250,38 +253,6 @@ column, else the posting page's date. The columns are company, role,
 source, board size, location rule, pay, first posted, how it hires, and the applicant
 count where a listing shows one, such as LinkedIn's "Over 100
 applicants".
-
-## Job application voice
-
-These add to My voice in the credo, for every sentence written for an employer.
-
-- Everything written for an employer has one goal: to give the hiring
-  manager reasons to hire the user. Each document is read whole against
-  it, as well as sentence by sentence. An honest letter that gives no
-  reason to hire fails. So does a paragraph of steps with no stakes and
-  no result, however well each sentence sounds.
-- Once a document is written, it is read again whole, asking whether it
-  could do better at that goal. If it could, it is rewritten and read
-  again, until the answer is no.
-- The user's work is stated, and the reader draws its link to the
-  posting. A sentence that draws the link for them, framing the
-  employer's problem as like one the user had, is too cute, and is cut.
-- Each sentence, other than the role and the closing that Application
-  formats fixes, tells the hiring manager for this posting something
-  about the user's work they would weigh; a slogan, a verdict on the
-  user, or a habit every experienced engineer has tells them nothing,
-  and is cut.
-- Keep a number only when it shows scale or impact (millions of
-  transactions, 35+ identity providers, 40% faster). Leave out numbers
-  that undersell: partial results, commit counts, small before-and-after
-  figures.
-- An employer is described in the words its profile lines use, never by
-  an industry they leave out.
-- A personal question gets a genuine, short answer, not tied back to the
-  job and with no "what it taught me".
-- A question asking why this company gets one thing about the user, from
-  the user's own pages such as the interview page, said plainly; it
-  repeats neither the letter nor the resume.
 
 ## Application formats
 

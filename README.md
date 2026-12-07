@@ -43,7 +43,10 @@ reads the boards `/jobs:digest` found that morning through it and
 marks the postings it has not seen.
 
 For each job, `/job:apply` reads the job, drafts a gap analysis, a one-page resume and a
-cover letter, and pauses for approval. It then renders the PDFs into `out/`,
+cover letter, and pauses for approval. Before that pause, the `voice`
+skill checks the letter and every free-form answer: a reviewer that
+didn't write them reads them against My voice in the credo, the Job
+application voice and texts the user liked or rejected. It then renders the PDFs into `out/`,
 fills the form, and pauses again before submitting. A posting that takes
 applications by email gets one, sent from the user's address by
 `.claude/scripts/apply_mail.py` through the digests' Gmail login. The documents take
@@ -62,8 +65,10 @@ The profile is a set of single facts, one per line, in
 and application answers. How a line's qualifiers are read is stated in
 `.claude/skills/job:apply/steps.md` (Evidence).
 Who the user is and how they work lives in `~/.claude/credo.md`, which the
-global CLAUDE.md loads in every project. The Job application voice and
-the application formats live in `/job:apply`. A fact appears once: a change updates its line,
+global CLAUDE.md loads in every project. How writing for an employer
+sounds is the Job application voice, `.claude/voices/job-application.md`,
+beside the samples it was judged on in `.claude/voices/samples.json`; the
+application formats live in `/job:apply`. A fact appears once: a change updates its line,
 never adds a second version. `/job:apply` asks for each fact a job weighs
 that the profile lacks, and writes the answers and corrections at once.
 Every change is committed through `~/.claude/scripts/tooling_commit.sh`,

@@ -2,7 +2,7 @@
 name: news:digest
 description: Email the user the day's top world, tech and science news, ranked by how widely independent outlets in different countries cover each story, with every claim attributed
 argument-hint: "(no arguments: it reads the feeds as they are now)"
-allowed-tools: Read, Write, Edit, WebFetch, Bash(date *), Bash(.claude/scripts/feed_fetch.py *), Bash(.claude/scripts/digest_mail.py *)
+allowed-tools: Read, Write, Edit, WebFetch, Bash(date *), Bash(.claude/scripts/feed_fetch.py *), Bash(.claude/scripts/digest_mail.py *), Bash(digest_mail.py *)
 ---
 
 Mail the day's world, tech and science news, chosen by how widely it is

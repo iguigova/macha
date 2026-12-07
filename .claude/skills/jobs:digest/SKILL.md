@@ -2,7 +2,7 @@
 name: jobs:digest
 description: Email the user the new postings at niche companies, found anew each morning by web search, that fit the profile, the day they appear, before the aggregators carry them
 argument-hint: "(no arguments: it finds the companies anew each run)"
-allowed-tools: Read, Write, Edit, Bash(date *), Bash(curl *), Bash(jq *), WebSearch, Bash(.claude/scripts/job_board.sh *), Bash(.claude/scripts/board_watch.py *), Bash(.claude/scripts/digest_mail.py *), Bash(~/.claude/scripts/journal_queue.sh *)
+allowed-tools: Read, Write, Edit, Bash(date *), Bash(curl *), Bash(jq *), WebSearch, Bash(.claude/scripts/job_board.sh *), Bash(.claude/scripts/board_watch.py *), Bash(.claude/scripts/digest_mail.py *), Bash(digest_mail.py *), Bash(~/.claude/scripts/journal_queue.sh *)
 ---
 
 Mail the postings that appeared at niche companies since the last send
