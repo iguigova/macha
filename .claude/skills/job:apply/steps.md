@@ -49,9 +49,9 @@ Every sentence written for an employer, the letter, each free-form
 answer and the direct note, is read against My voice in the credo and
 the Job application voice, `.claude/voices/job-application.md`, and one
 that fails is rewritten or cut before it is shown. Each then passes the
-`voice` skill, a reviewer that did not write it, handed the text and the
-posting's text as the reader; the reviewer finds the Job application
-voice itself, from job:apply's frontmatter. Each is shown with what the
+`voice` skill, a reviewer that did not write it, its brief opening
+`Voice: job-application`, then the text, then the posting's text as the
+reader. Each is shown with what the
 reviewer flagged and how each was fixed.
 
 ## Render the PDFs
