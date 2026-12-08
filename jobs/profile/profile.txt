@@ -43,6 +43,7 @@ I would require sponsorship to work in the US.
 I hold no Canadian government security clearance.
 I am eligible for a Canadian government security clearance.
 My salary expectation is $100,000+ CAD.
+My salary expectation in USD is $90,000.
 My freelance rate is $550 CAD a day.
 My freelance rate is the salary expectation, plus the employer's half of CPP and business costs, over 200 billable days a year.
 My hourly freelance rate is $50 USD.
@@ -87,6 +88,7 @@ I have 5+ years of JavaScript/TypeScript experience.
 I have 2+ years of React experience.
 I have 2+ years of Angular experience.
 I have 2+ years of Node.js experience.
+I rate my Node.js skill as intermediate.
 I have 5+ years of Delphi/Pascal experience from Klein and earlier roles.
 I have 3+ years of C++ experience.
 I have managed memory by hand in C++.
@@ -422,6 +424,7 @@ At Intelsys, I built a path-planning prototype.
 At Intelsys, my path-planning prototype led to a Canadian Space Agency sub-contract.
 At Intelsys, I worked on the robot simulation system that came from that sub-contract.
 At Intelsys, I built VRML models for peer-to-peer 3D design collaboration.
+At Intelsys, I built the peer-to-peer networking of a 3D design collaboration app.
 At Epoch Integration, I researched mobile web technologies.
 At the Ministry of Tourism, I coordinated within PHARE.
 PHARE was an EU program with €650 million in assistance for Bulgaria.
