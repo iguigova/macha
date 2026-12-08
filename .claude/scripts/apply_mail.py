@@ -8,23 +8,58 @@ gives.
   apply_mail.py --self-test
 
 The body is FILE's text, sent as plain text. Each --attach is a PDF, sent
-as application/pdf under its own file name. It sends through
-digest_mail.py's Gmail login, smtp.gmail.com:587 over STARTTLS with the
-project secret `gmail-app-password`, so Gmail keeps the copy in Sent.
-A refusal or a failed send exits 1 naming it, and sends nothing.
+as application/pdf under its own file name. It logs in to
+smtp.gmail.com:587 over STARTTLS with the Gmail app password in the project
+secret `gmail-app-password` (`~/.claude/scripts/secret_file.sh`), a file
+that must be mode 600, so Gmail keeps the copy in Sent. A refusal or a
+failed send exits 1 naming it, and sends nothing.
 """
 import argparse
 import re
 import smtplib
+import stat
+import subprocess
 import sys
 import tempfile
 from email.message import EmailMessage
 from pathlib import Path
 
-sys.dont_write_bytecode = True   # the gate reads every entry in scripts/ as a script
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path.home() / ".claude/scripts"))
-from digest_mail import PROFILE, Refused, app_password, profile_address, send  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+PROFILE = ROOT / "jobs/profile/profile.txt"
+SMTP_HOST, SMTP_PORT = "smtp.gmail.com", 587
+SECRET = "gmail-app-password"
+
+
+class Refused(Exception):
+    pass
+
+
+def profile_address(profile: Path) -> str:
+    for line in profile.read_text().splitlines():
+        m = re.fullmatch(r"My email is (\S+@\S+)\.", line.strip())
+        if m:
+            return m.group(1)
+    raise Refused(f'{profile} has no line "My email is <address>."')
+
+
+def app_password() -> str:
+    run = subprocess.run([str(Path.home() / ".claude/scripts/secret_file.sh"), SECRET],
+                         cwd=ROOT, capture_output=True, text=True)
+    if run.returncode != 0:
+        raise Refused(run.stderr.strip() or f"no secret {SECRET}")
+    path = Path(run.stdout.strip())
+    if stat.S_IMODE(path.stat().st_mode) & 0o077:
+        raise Refused(f"{path} is readable by others; chmod 600 it")
+    return path.read_text().strip()
+
+
+def send(msg: EmailMessage, password: str, smtp=smtplib.SMTP) -> None:
+    with smtp(SMTP_HOST, SMTP_PORT, timeout=60) as s:
+        s.starttls()
+        s.login(msg["From"], password)
+        s.send_message(msg)
 
 
 def message(sender: str, to: str, subject: str, body: str, attachments: list) -> EmailMessage:
@@ -90,6 +125,16 @@ def self_test() -> int:
         pdf.write_bytes(b"%PDF-1.4 fake")
         txt = tmp / "notes.pdf"
         txt.write_bytes(b"not a pdf")
+
+        profile = tmp / "profile.txt"
+        profile.write_text("My name is A.\nMy email is a@example.com.\n")
+        t.check(profile_address(profile) == "a@example.com", "the sender is the profile's email line")
+        profile.write_text("My name is A.\n")
+        try:
+            profile_address(profile)
+            t.check(False, "a profile with no email line is refused")
+        except Refused:
+            t.check(True, "a profile with no email line is refused")
 
         msg = message("a@example.com", "hiring@example.org", "Role — A", "Dear team,\n", [pdf])
         t.check(msg["From"] == "a@example.com" and msg["To"] == "hiring@example.org",

@@ -15,11 +15,11 @@
   ],
   "digest": [
     {
-      "prompt": "send me today's digest",
+      "prompt": "give me today's digest",
       "fires": true
     },
     {
-      "prompt": "read the news and my LinkedIn feed and email me what matters",
+      "prompt": "what are the highlights from the news and my LinkedIn feed?",
       "fires": true
     },
     {

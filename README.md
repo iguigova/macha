@@ -19,7 +19,7 @@ note, live in `.claude/skills/job:apply/steps.md`.
 ```
 /job:apply [<job-url> | <id>] # apply to one job; no argument takes the oldest queued one
 /job:apply reply <id> <what>  # record an employer's reply to an application
-/digest                       # mail one digest of the day's news and LinkedIn feed: why it matters, what to apply
+/digest                       # list the highlights of the day's news and LinkedIn feed, with links
 ```
 
 With no argument and an empty queue, `/job:apply` first searches the
@@ -44,7 +44,8 @@ didn't write them reads them against My voice in the credo, the Job
 application voice and texts the user liked or rejected. It then renders the PDFs into `out/`,
 fills the form, and pauses again before submitting. A posting that takes
 applications by email gets one, sent from the user's address by
-`.claude/scripts/apply_mail.py` through the digest's Gmail login. The documents take
+`.claude/scripts/apply_mail.py` with a Gmail app password in
+`.secrets/gmail-app-password`, mode 600; git ignores `.secrets/`. The documents take
 their look from `jobs/templates/style.css`. Every run ends with a journal
 entry closing the job's note with what happened, then checks the
 profile for contradictions, duplicates, copies, lines holding more than
@@ -100,11 +101,9 @@ A freelance or contract posting is a job: it is found and applied to as one.
 
 ## The digest
 
-`/digest` mails one email a day, about 800 words grouped by theme: what the
-news and the LinkedIn feed say, why it matters to the user, one to three
-things to apply, and a link to each piece read. `.claude/scripts/digest.sh`
-runs it and holds the prompt; its `--help` states each step, each failure
-and the timer.
+`/digest` lists the highlights of the news and the LinkedIn feed in the
+session, a bullet each: one sentence with its links. `.claude/scripts/digest.sh`
+runs it and holds the prompt; its `--help` states each step and each failure.
 
 The news comes from the RSS feeds `.claude/skills/digest/sources.tsv` lists,
 world, tech and science outlets across countries and owners, read by
@@ -112,26 +111,13 @@ world, tech and science outlets across countries and owners, read by
 in how many countries, carry it, so no one outlet's choice decides; a story
 one outlet carries is left out, except a science story whose peer-reviewed
 paper is found. The LinkedIn feed is read in the saved login by
-`.claude/scripts/linkedin_read.sh`. The profile is background for why a story
-matters, and has no say in which stories are covered.
+`.claude/scripts/linkedin_read.sh`. The profile has no say in what is covered.
 
-The writing step runs Claude in restricted mode: it can open web pages and
-read `digest/` and `jobs/profile/`, and nothing else, so a post or a page
-can't make it run a command or read a secret. Any web address in the result
-that was not gathered is removed before it is mailed.
-
-`.claude/scripts/digest_mail.py` sends from and to the address the profile's
-email line states, through smtp.gmail.com:587 with a Gmail app password in
-`.secrets/gmail-app-password`, mode 600; git ignores `.secrets/`. A run
-authenticates with the one-year token `claude setup-token` prints, saved as
-`.secrets/claude-oauth-token`, mode 600. What was read and sent stays in
-`digest/` for 14 days, also ignored.
-
-`.claude/scripts/digest.sh install` enables the systemd user timer
-`digest.timer`, which runs at 07:00 each day and catches up on a missed
-morning; a new node version is followed by `install` again. A run that sends
-nothing opens a journal note naming why. `digest.sh status` shows the timer
-and the last send.
+The reading step runs Claude in restricted mode: it can open web pages and
+read `digest/`, and nothing else, so a post or a page can't make it run a
+command or read a secret. Any web address in the result that was not gathered
+is removed. Each digest stays in `digest/`, which git ignores, for 14 days, so
+the next one skips what it covered.
 
 ## The page
 
