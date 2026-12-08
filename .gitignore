@@ -13,9 +13,9 @@ out/
 # The session history: journal.sh writes it, and it stays on this machine
 .claude/session_history.md
 
-# The digests: each day's read and list (digest/<name>/), each run log and last send (.claude/digest/)
-digest/
-.claude/digest/
+# The daily digest: what it read and sent (digest/), its run log and last send (.claude/digest/)
+/digest/
+/.claude/digest/
 
 # Credentials secret_file.sh reads, such as gmail-app-password
 .secrets/

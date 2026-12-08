@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""digest_mail.py — mail a ranked digest to the user, from and to the
+"""digest_mail.py — mail the daily digest to the user, from and to the
 address the profile's line "My email is <address>." states.
 
   digest_mail.py DIGEST.json [--stamp FILE]
@@ -8,23 +8,17 @@ address the profile's line "My email is <address>." states.
 
 DIGEST.json is:
 
-  {"title": "...",                  # the day's main claim: the subject
-   "subtitle": "...",               # what was read, when, and its counts
-   "items": [{"headline": "...", "source": "...", "what": "...",
-              "why": "...", "link": "...",     # most consequential first;
-              "section": "..."}],              # link may be ""; section is
-                                               # optional, a heading over the
-                                               # items that share it
-   "why_label": "...",                         # optional; "Why it matters
-                                               # to you" when absent
-   "skip": ["<label>: <reason>", ...],         # may be []
-   "note": "..."}                              # optional
+  {"subject": "...",                # the most useful takeaway
+   "themes": [{"heading": "...", "paragraphs": ["...", ...]}, ...],
+   "apply": ["...", ...],           # what to try; [] reads "Nothing today."
+   "read": [{"title": "...", "link": "..."}, ...],   # link may be ""
+   "failed": ["...", ...]}          # each source that failed; may be absent
 
-The body is the list as plain text, with an HTML copy in which each
-headline and each skip label is bold. It logs in to smtp.gmail.com:587
-over STARTTLS with the Gmail app password in the project secret
-`gmail-app-password` (`~/.claude/scripts/secret_file.sh`), a file that
-must be mode 600. A send that succeeds writes "<local time and its UTC
+The body is plain text with an HTML copy: the themes, "Apply this", then
+"What I read" with the failed sources last. It logs in to
+smtp.gmail.com:587 over STARTTLS with the Gmail app password in the project
+secret `gmail-app-password` (`~/.claude/scripts/secret_file.sh`), a file
+that must be mode 600. A send that succeeds writes "<local time and its UTC
 offset> sent: <subject>" to the --stamp file; any failure exits 1 naming
 it, and writes no stamp.
 """
@@ -46,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILE = ROOT / "jobs/profile/profile.txt"
 SMTP_HOST, SMTP_PORT = "smtp.gmail.com", 587
 SECRET = "gmail-app-password"
+NOTHING = "Nothing today."
 
 
 class Refused(Exception):
@@ -71,65 +66,46 @@ def app_password() -> str:
     return path.read_text().strip()
 
 
-def split_label(line: str):
-    label, sep, rest = line.partition(": ")
-    return (label, rest) if sep else ("", line)
-
-
-def why_label(d: dict) -> str:
-    return d.get("why_label") or "Why it matters to you"
+def read_text(piece: dict) -> str:
+    return f"- {piece['title']}" + (f"\n  {piece['link']}" if piece["link"] else "")
 
 
 def body_text(d: dict) -> str:
-    out = [d["subtitle"], ""]
-    section = None
-    for n, it in enumerate(d["items"], 1):
-        if it.get("section") and it["section"] != section:
-            section = it["section"]
-            out += [section.upper(), ""]
-        out.append(f"{n}. {it['headline']}")
-        out += [f"   {it['source']}", f"   {it['what']}", f"   {why_label(d)}: {it['why']}"]
-        if it.get("link"):
-            out.append(f"   {it['link']}")
-        out.append("")
-    if d["skip"]:
-        out.append("Safe to skip")
-        out += [f"- {s}" for s in d["skip"]]
-        out.append("")
-    if d.get("note"):
-        out.append(d["note"])
-    return "\n".join(out).rstrip() + "\n"
+    themes = ["\n\n".join([t["heading"].upper(), *t["paragraphs"]]) for t in d["themes"]]
+    apply = "\n".join(f"- {a}" for a in d["apply"]) or NOTHING
+    read = "\n".join(map(read_text, d["read"]))
+    blocks = [*themes, f"APPLY THIS\n\n{apply}", f"WHAT I READ\n\n{read}", *d.get("failed", [])]
+    return "\n\n".join(blocks) + "\n"
+
+
+def items_html(items: list) -> str:
+    return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+def read_html(piece: dict) -> str:
+    title = html.escape(piece["title"])
+    return f'<a href="{html.escape(piece["link"])}">{title}</a>' if piece["link"] else title
+
+
+def theme_html(theme: dict) -> str:
+    paragraphs = "".join(f"<p>{html.escape(p)}</p>" for p in theme["paragraphs"])
+    return f"<h2>{html.escape(theme['heading'])}</h2>{paragraphs}"
 
 
 def body_html(d: dict) -> str:
-    e = html.escape
-    parts = [f"<p>{e(d['subtitle'])}</p>", "<ol>"]
-    section = None
-    for n, it in enumerate(d["items"], 1):
-        if it.get("section") and it["section"] != section:
-            section = it["section"]
-            parts += ["</ol>", f"<h3>{e(section)}</h3>", f'<ol start="{n}">']
-        link = (f'<br><a href="{e(it["link"], quote=True)}">{e(it["link"])}</a>'
-                if it.get("link") else "")
-        parts.append(f"<li><p><b>{e(it['headline'])}</b><br>{e(it['source'])}<br>"
-                     f"{e(it['what'])}<br><i>{e(why_label(d))}:</i> {e(it['why'])}{link}</p></li>")
-    parts.append("</ol>")
-    if d["skip"]:
-        parts.append("<p><b>Safe to skip</b></p><ul>")
-        for s in d["skip"]:
-            label, rest = split_label(s)
-            parts.append(f"<li><b>{e(label)}:</b> {e(rest)}</li>" if label else f"<li>{e(rest)}</li>")
-        parts.append("</ul>")
-    if d.get("note"):
-        parts.append(f"<p><small>{e(d['note'])}</small></p>")
-    return "<html><body>" + "\n".join(parts) + "</body></html>\n"
+    apply = items_html([html.escape(a) for a in d["apply"]]) if d["apply"] else f"<p>{NOTHING}</p>"
+    parts = [*map(theme_html, d["themes"]),
+             f"<h2>Apply this</h2>{apply}",
+             f"<h2>What I read</h2>{items_html([read_html(p) for p in d['read']])}",
+             *(f"<p>{html.escape(f)}</p>" for f in d.get("failed", []))]
+    return '<html lang="en"><body>' + "\n".join(parts) + "</body></html>\n"
 
 
 def message(d: dict, address: str) -> EmailMessage:
-    if not d.get("items"):
-        raise Refused("the digest has no items")
+    if not d["subject"].strip() or not d["themes"] or not d["read"]:
+        raise Refused("the digest needs a subject, a theme and a piece read")
     msg = EmailMessage()
-    msg["Subject"] = d["title"]
+    msg["Subject"] = d["subject"]
     msg["From"] = msg["To"] = address
     msg.set_content(body_text(d))
     msg.add_alternative(body_html(d), subtype="html")
@@ -164,7 +140,7 @@ def main(argv: list) -> int:
             print(f"Subject: {msg['Subject']}\nTo: {msg['To']}\n\n{body_text(d)}", end="")
             return 0
         send(msg, app_password())
-    except (Refused, OSError, KeyError, TypeError, ValueError, smtplib.SMTPException) as e:
+    except (Refused, OSError, AttributeError, KeyError, TypeError, ValueError, smtplib.SMTPException) as e:
         print(f"digest_mail.py: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
     if stamp:
@@ -176,14 +152,13 @@ def main(argv: list) -> int:
 def self_test() -> int:
     from tap import Tap
     t = Tap()
-    d = {"title": "Top teams pull away on CI", "subtitle": "Feed, 7 Nov: 41 items",
-         "items": [{"headline": "CI <gap> grew", "source": "Fabian Wesner (1d)",
-                    "what": "Top 5% merge 10x more.", "why": "Interview metric.",
-                    "link": "https://www.linkedin.com/feed/update/urn:li:activity:1/"},
-                   {"headline": "Review vs agents", "source": "Ryan Daum (1w)",
-                    "what": "Agents outpace review.", "why": "Your method.", "link": ""}],
-         "skip": ["No job leads: the block was empty", "plain line"],
-         "note": "Counts are from one scroll."}
+    d = {"subject": "Try smaller reviews",
+         "themes": [{"heading": "Code <review>", "paragraphs": ["Teams merge more.", "It matters."]},
+                    {"heading": "World", "paragraphs": ["A vote was held."]}],
+         "apply": ["Split one & see."],
+         "read": [{"title": "CI <gap>", "link": "https://a.example/1?x=1&y=2"},
+                  {"title": "A post by Ryan", "link": ""}],
+         "failed": ["News wasn't read: 13 of 25 feeds failed."]}
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         prof = tmp / "profile.txt"
@@ -197,35 +172,34 @@ def self_test() -> int:
             t.check(True, "a profile with no email line is refused")
 
     text = body_text(d)
-    t.check(text.index("1. CI <gap> grew") < text.index("2. Review vs agents") < text.index("Safe to skip")
-            < text.index("Counts are from one scroll."),
-            "the text runs the items in rank, then what to skip, then the note", text)
-    t.check("   https://www.linkedin.com/feed/update/urn:li:activity:1/" in text
-            and text.count("https://") == 1, "an item's link is shown only when it has one", text)
+    t.check(text == ("CODE <REVIEW>\n\nTeams merge more.\n\nIt matters.\n\nWORLD\n\nA vote was held.\n\n"
+                     "APPLY THIS\n\n- Split one & see.\n\n"
+                     "WHAT I READ\n\n- CI <gap>\n  https://a.example/1?x=1&y=2\n- A post by Ryan\n\n"
+                     "News wasn't read: 13 of 25 feeds failed.\n"),
+            "the text runs the themes, what to apply, what was read, then what failed", text)
     page = body_html(d)
-    t.check("<b>CI &lt;gap&gt; grew</b>" in page and "<b>No job leads:</b> the block was empty" in page
-            and "<li>plain line</li>" in page, "the HTML bolds headlines and skip labels, escaped", page)
-
-    news = {**d, "why_label": "Who it affects",
-            "items": [{**d["items"][0], "section": "World"}, {**d["items"][1], "section": "Science"}]}
-    text = body_text(news)
-    t.check(text.index("WORLD") < text.index("1. CI") < text.index("SCIENCE") < text.index("2. Review")
-            and "Who it affects: Interview metric." in text and "Why it matters" not in text,
-            "items carry their section headings and the digest's own why label", text)
-    t.check('<h3>Science</h3>\n<ol start="2">' in body_html(news),
-            "the HTML numbering runs on across sections", body_html(news))
+    t.check("<h2>Code &lt;review&gt;</h2><p>Teams merge more.</p><p>It matters.</p>" in page
+            and "<li>Split one &amp; see.</li>" in page, "the HTML is escaped", page)
+    t.check('<li><a href="https://a.example/1?x=1&amp;y=2">CI &lt;gap&gt;</a></li><li>A post by Ryan</li>' in page,
+            "a piece read is a link only when it has one", page)
+    t.check("<p>News wasn&#x27;t read: 13 of 25 feeds failed.</p>" in page, "the HTML names what failed", page)
+    quiet = {k: v for k, v in d.items() if k != "failed"} | {"apply": []}
+    t.check("APPLY THIS\n\nNothing today.\n" in body_text(quiet)
+            and "<h2>Apply this</h2><p>Nothing today.</p>" in body_html(quiet),
+            "with nothing to apply it says so", body_text(quiet))
 
     msg = message(d, "a@example.com")
-    t.check(msg["Subject"] == "Top teams pull away on CI", "the subject is the title")
+    t.check(msg["Subject"] == "Try smaller reviews", "the subject is the takeaway")
     t.check(msg["From"] == msg["To"] == "a@example.com", "it is from and to the profile's address")
     kinds = [p.get_content_type() for p in msg.iter_parts()]
     t.check(kinds == ["text/plain", "text/html"] and not list(msg.iter_attachments()),
             "it carries the text and an HTML copy, and no attachment", repr(kinds))
-    try:
-        message({**d, "items": []}, "a@example.com")
-        t.check(False, "a digest with no items is refused")
-    except Refused:
-        t.check(True, "a digest with no items is refused")
+    for part, empty in (("subject", " "), ("themes", []), ("read", [])):
+        try:
+            message({**d, part: empty}, "a@example.com")
+            t.check(False, f"a digest with no {part} is refused")
+        except Refused:
+            t.check(True, f"a digest with no {part} is refused")
 
     mst = timezone(timedelta(hours=-7))
     t.check(stamp_line("T", datetime(2026, 11, 7, 22, 2, tzinfo=mst)) == "2026-11-07 22:02 -0700 sent: T\n",
@@ -247,7 +221,7 @@ def self_test() -> int:
 
     send(msg, "good", FakeSMTP)
     t.check(calls == [("connect", "smtp.gmail.com", 587), ("starttls",),
-                      ("login", "a@example.com", "good"), ("send", "Top teams pull away on CI")],
+                      ("login", "a@example.com", "good"), ("send", "Try smaller reviews")],
             "it logs in to Gmail over STARTTLS before it sends", repr(calls))
     calls.clear()
     try:

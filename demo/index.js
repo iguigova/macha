@@ -1,9 +1,9 @@
 // The page's live parts: the profile's work facts, found by a word from a
-// posting, and the outlets the news digest reads. Both are read from the
+// posting, and the outlets the digest reads. Both are read from the
 // repo's own files, so the page shows what the skills read.
 
 const PROFILE = 'jobs/profile/profile.txt';
-const SOURCES = '.claude/skills/news:digest/sources.tsv';
+const SOURCES = '.claude/skills/digest/sources.tsv';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {

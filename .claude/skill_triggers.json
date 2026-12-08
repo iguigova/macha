@@ -13,59 +13,17 @@
       "fires": false
     }
   ],
-  "linkedin:digest": [
+  "digest": [
     {
-      "prompt": "send me today's highlights from my linkedin feed",
+      "prompt": "send me today's digest",
       "fires": true
     },
     {
-      "prompt": "read my LinkedIn feed and email me what matters",
+      "prompt": "read the news and my LinkedIn feed and email me what matters",
       "fires": true
     },
     {
       "prompt": "search linkedin for remote backend jobs",
-      "fires": false
-    }
-  ],
-  "news:digest": [
-    {
-      "prompt": "email me today's top world, tech and science news without the media spin",
-      "fires": true
-    },
-    {
-      "prompt": "send me the news digest",
-      "fires": true
-    },
-    {
-      "prompt": "read my LinkedIn feed and email me what matters",
-      "fires": false
-    }
-  ],
-  "painpoints:digest": [
-    {
-      "prompt": "email me the problems people need help with that technology could solve",
-      "fires": true
-    },
-    {
-      "prompt": "send me today's pain points digest",
-      "fires": true
-    },
-    {
-      "prompt": "email me today's top world news",
-      "fires": false
-    }
-  ],
-  "jobs:digest": [
-    {
-      "prompt": "email me the new jobs at niche companies",
-      "fires": true
-    },
-    {
-      "prompt": "send me today's jobs digest",
-      "fires": true
-    },
-    {
-      "prompt": "apply to this job: https://jobs.ashbyhq.com/livekit/123",
       "fires": false
     }
   ]

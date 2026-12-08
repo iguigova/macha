@@ -19,10 +19,7 @@ note, live in `.claude/skills/job:apply/steps.md`.
 ```
 /job:apply [<job-url> | <id>] # apply to one job; no argument takes the oldest queued one
 /job:apply reply <id> <what>  # record an employer's reply to an application
-/jobs:digest                  # mail the new postings at niche companies, found anew each run, that fit the profile
-/linkedin:digest              # mail the user a ranked list of what matters in their LinkedIn feed
-/news:digest                  # mail the day's world, tech and science news, ranked by breadth of coverage
-/painpoints:digest            # mail the problems people asked strangers for help with, and what tech could do
+/digest                       # mail one digest of the day's news and LinkedIn feed: why it matters, what to apply
 ```
 
 With no argument and an empty queue, `/job:apply` first searches the
@@ -38,9 +35,7 @@ ranks after that. It confirms each posting is open at its
 source and drops the ones the job log already holds. It shows a ranked
 shortlist, queues the jobs the user approves, and takes the first.
 `.claude/scripts/job_board.sh` reads a Greenhouse, Ashby or Lever board, or
-checks that one of its postings is open. `.claude/scripts/board_watch.py`
-reads the boards `/jobs:digest` found that morning through it and
-marks the postings it has not seen.
+checks that one of its postings is open.
 
 For each job, `/job:apply` reads the job, drafts a gap analysis, a one-page resume and a
 cover letter, and pauses for approval. Before that pause, the `voice`
@@ -49,7 +44,7 @@ didn't write them reads them against My voice in the credo, the Job
 application voice and texts the user liked or rejected. It then renders the PDFs into `out/`,
 fills the form, and pauses again before submitting. A posting that takes
 applications by email gets one, sent from the user's address by
-`.claude/scripts/apply_mail.py` through the digests' Gmail login. The documents take
+`.claude/scripts/apply_mail.py` through the digest's Gmail login. The documents take
 their look from `jobs/templates/style.css`. Every run ends with a journal
 entry closing the job's note with what happened, then checks the
 profile for contradictions, duplicates, copies, lines holding more than
@@ -103,63 +98,45 @@ applied to and replied to, so the sources that lead to interviews show.
 
 A freelance or contract posting is a job: it is found and applied to as one.
 
-## The digests
+## The digest
 
-A digest skill, `/<name>:digest`, reads one source, ranks what matters in
-it, and mails the list with `.claude/scripts/digest_mail.py`: the subject
-is the day's main claim, and each item says who said it, what it says and
-why it matters, followed by what is safe to skip. It goes from and to the
-address the profile's email line states, through smtp.gmail.com:587 with a
-Gmail app password in `.secrets/gmail-app-password`, mode 600; git ignores
-`.secrets/`. Each day's read and list stay in `digest/<name>/`, also
-ignored.
+`/digest` mails one email a day, about 800 words grouped by theme: what the
+news and the LinkedIn feed say, why it matters to the user, one to three
+things to apply, and a link to each piece read. `.claude/scripts/digest.sh`
+runs it and holds the prompt; its `--help` states each step, each failure
+and the timer.
 
-`/linkedin:digest` reads the LinkedIn feed in the saved login. Each item
-links to its author's recent posts, since LinkedIn's feed markup carries
-no post ID.
+The news comes from the RSS feeds `.claude/skills/digest/sources.tsv` lists,
+world, tech and science outlets across countries and owners, read by
+`.claude/scripts/feed_fetch.py`. A story ranks by how many of those outlets,
+in how many countries, carry it, so no one outlet's choice decides; a story
+one outlet carries is left out, except a science story whose peer-reviewed
+paper is found. The LinkedIn feed is read in the saved login by
+`.claude/scripts/linkedin_read.sh`. The profile is background for why a story
+matters, and has no say in which stories are covered.
 
-`/news:digest` reads the RSS feeds `.claude/skills/news:digest/sources.tsv`
-lists, world, tech and science outlets across countries and owners,
-through `.claude/scripts/feed_fetch.py`. It ranks a story by how many of
-those outlets, in how many countries, carry it, so no one outlet's choice
-decides; a story one outlet carries is left out, except a science story
-whose peer-reviewed paper is found and linked. Each item states what the
-outlets agree on and attributes any claim one side makes.
+The writing step runs Claude in restricted mode: it can open web pages and
+read `digest/` and `jobs/profile/`, and nothing else, so a post or a page
+can't make it run a command or read a secret. Any web address in the result
+that was not gathered is removed before it is mailed.
 
-`/painpoints:digest` reads the last seven days of questions on the
-Stack Exchange life sites `.claude/skills/painpoints:digest/sites.tsv`
-lists, through `.claude/scripts/stackexchange_fetch.py` and the public API
-with no key. It keeps the problems people have in their own lives, groups
-the questions that ask the same one, ranks them by how many ask it and
-how many read it, and says what a tool could do about each; a question
-an earlier digest mailed is not mailed again. Reddit was the first
-choice of source, but its API now needs Reddit's approval first.
+`.claude/scripts/digest_mail.py` sends from and to the address the profile's
+email line states, through smtp.gmail.com:587 with a Gmail app password in
+`.secrets/gmail-app-password`, mode 600; git ignores `.secrets/`. A run
+authenticates with the one-year token `claude setup-token` prints, saved as
+`.secrets/claude-oauth-token`, mode 600. What was read and sent stays in
+`digest/` for 14 days, also ignored.
 
-`/jobs:digest` finds niche companies anew each morning by web search
-from the profile's interests, reads their boards through
-`board_watch.py`, keeps the postings first seen since its last send
-and posted in the last 14 days, checks each at its source as
-`/job:apply` does, and mails the ones that fit, ranked as `/job:apply`'s shortlist, each with the profile facts it
-fits and its gaps. A posting is marked seen after a send, or on a morning
-none fits, when nothing is mailed; a failed send leaves it for the next
-morning.
-
-`.claude/scripts/digest.sh install <name>…` enables the systemd user timer
-`digest@<name>.timer`, which runs the skill at 07:00 each day, headless,
-and catches up on a missed morning. A timer reads no shell profile, so
-`install` writes the directory of the playwright server's command (`npx`)
-into the service's PATH; a new node version is followed by `install`
-again. A run authenticates with the one-year token `claude setup-token`
-prints, saved as `.secrets/claude-oauth-token`, mode 600, and with the
-saved login while that file is absent. A run whose skill found nothing
-to mail logs a quiet day; any other run that sends nothing opens a
-journal note naming why; `.claude/digest/<name>.log` holds each run, and
-`digest.sh status` shows each timer and each last send.
+`.claude/scripts/digest.sh install` enables the systemd user timer
+`digest.timer`, which runs at 07:00 each day and catches up on a missed
+morning; a new node version is followed by `install` again. A run that sends
+nothing opens a journal note naming why. `digest.sh status` shows the timer
+and the last send.
 
 ## The page
 
 `index.html` and `demo/` are the page: it reads `jobs/profile/profile.txt`
-and the news digest's `sources.tsv` from this repo as it loads, finds the
+and the digest's `sources.tsv` from this repo as it loads, finds the
 profile's work facts by a word from a posting, and lists the outlets.
 `.nojekyll` has Pages serve the repo as it is, `.claude/` included.
 
@@ -190,9 +167,8 @@ for every later session.
   an application on its own.
 - A site behind a login stops the run until you log in once. The login is
   saved for every later run.
-- LinkedIn's feed carries no post IDs, so a digest item links to its
+- LinkedIn's feed carries no post IDs, so the digest links a post to its
   author's recent posts.
-- Reddit isn't a source: its API needs Reddit's approval first.
 
 ## Licence
 

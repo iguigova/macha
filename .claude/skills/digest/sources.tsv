@@ -1,4 +1,4 @@
-# The feeds /news:digest reads. kind is who owns or funds the outlet; hours,
+# The feeds /digest reads. kind is who owns or funds the outlet; hours,
 # when set, is the feed's window: science outlets publish less often.
 section	outlet	country	kind	url	hours
 world	BBC News	UK	public broadcaster	https://feeds.bbci.co.uk/news/world/rss.xml	

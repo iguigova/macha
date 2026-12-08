@@ -11,6 +11,14 @@ async () => {
       ? `https://www.linkedin.com/in/${m[2]}/recent-activity/all/`
       : `https://www.linkedin.com/company/${m[2]}/posts/`;
   };
+  // The address of a page outside LinkedIn, taken out of LinkedIn's
+  // link-warning wrapper, or ''. lnkd.in, its shortener, counts as outside.
+  const outside = (href) => {
+    const url = new URL(href);
+    const wrapped = /^\/(safety\/go|redir\/)/.test(url.pathname) && url.searchParams.get('url');
+    if (wrapped) return /^https?:\/\//.test(wrapped) ? wrapped : '';
+    return /^https?:$/.test(url.protocol) && !/(^|\.)linkedin\.com$/.test(url.hostname) ? href : '';
+  };
   const grab = () => {
     for (const h of document.querySelectorAll('h2')) {
       if (h.innerText.trim() !== 'Feed post') continue;
@@ -30,7 +38,10 @@ async () => {
       const anchors = [...box.querySelectorAll('a[href]')].filter(a => activity(a.href));
       const own = anchors.find(a => author && a.innerText.trim().startsWith(author));
       const link = own ? activity(own.href) : '';
-      out.set(key, { link, text: text.slice(0, 2500) });
+      const hrefs = [...box.querySelectorAll('a[href]')].map(a => outside(a.href));
+      const articles = [...new Set(hrefs.filter(Boolean))];
+      // One array entry per line: the reader cuts a line at 2,000 characters.
+      out.set(key, { link, articles, text: lines.filter(Boolean) });
     }
   };
   for (let i = 0; i < 60; i++) {
