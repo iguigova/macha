@@ -99,7 +99,7 @@ In personal projects, my commit gate runs mutation testing on changed lines, and
 In personal projects, I built an evaluation harness for an LLM review skill: each of 20 judged samples is reviewed three times in fresh sessions, and the majority must match my verdict.
 I have studied Erlang.
 I have less than 1 year of Erlang experience from personal projects.
-I contributed a feature and a bug fix to a Rust CLI (prooflinedev/cli PRs #104 and #106).
+I submitted a feature and a bug fix to a Rust CLI (prooflinedev/cli PRs #104 and #106).
 I have used Cloudflare Workers in personal projects.
 I have used WebAssembly in personal projects.
 I have used Python since 2025.
@@ -270,6 +270,7 @@ At Flourish, I added Biotrack support for waste packages scheduled for destructi
 At Flourish, I enhanced lab result processing with expiration date tracking and compliance reporting.
 
 At Flourish, I rebuilt and extended the Zapier integration, exposing the platform API to customers.
+At Flourish, the Zapier integration is a Node.js app.
 At Flourish, the Zapier integration has 36 triggers, 19 actions and 13 searches.
 At Flourish, I moved the Zapier integration from basic auth to API-key auth.
 At Flourish, I integrated the BarTender Cloud API using OAuth2 for automated label printing.
