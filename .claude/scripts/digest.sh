@@ -209,7 +209,7 @@ check_links() {  # <answer file> <gathered.json> [<failed line>…]
   jq --slurpfile known "$known" '
     def address: "(?<u>(?:https?://|www\\.)[^\\s<>\"]*[^\\s<>\".,;:!?)\\]]|\\b(?:[\\w-]+\\.)+[a-z]{2,}/[^\\s<>\"]*[^\\s<>\".,;:!?)\\]])";
     def clean: gsub(address; if $known[0][.u] then .u else "" end; "i")
-      | gsub("\\(\\s*\\)"; "") | gsub("  +"; " ") | gsub(" +(?<p>[.,;:!?])"; .p) | gsub("^ +| +$"; "");
+      | gsub("\\(\\s*\\)"; "") | gsub("  +"; " ") | gsub(" +(?<p>[.,;:!?])(?=\\s|$)"; .p) | gsub("^ +| +$"; "");
     .read |= map(.link |= if $known[0][.] then . else "" end)
     | (.subject, .themes[].heading, .themes[].paragraphs[], .apply[], .read[].title) |= clean
     | .failed = $ARGS.positional' "$answer" --args "$@"
@@ -374,7 +374,7 @@ EOF
   printf '#!/usr/bin/env bash\n[[ -f "$FX/secret" ]] && echo "$FX/secret"\n' > "$fx/bin/secret_file"
   chmod +x "$fx/bin/"* "$scripts/"*
   cat > "$fx/answer" <<'EOF'
-{"subject":"S","themes":[{"heading":"H","paragraphs":["See https://lnkd.in/x1, not https://evil.example/a?b (www.evil.example) or evil.example/z. Up 24.5/100."]}],
+{"subject":"S","themes":[{"heading":"H","paragraphs":["See https://lnkd.in/x1, not https://evil.example/a?b (www.evil.example) or evil.example/z. Up 24.5/100 in .NET."]}],
  "apply":["Try https://evil.example."],
  "read":[{"title":"Vote","link":"https://news.example/1"},{"title":"Kept title","link":"https://evil.example/1"},
          {"title":"Post","link":"https://www.linkedin.com/in/a/"},{"title":"Bad","link":"javascript:alert(1)"}]}
@@ -408,7 +408,7 @@ EOF
     '[["Vote","https://news.example/1"],["Kept title",""],["Post","https://www.linkedin.com/in/a/"],["Bad",""]]'
   tap_is "an address in the prose is removed unless it was gathered" \
     "$(jq -r '.themes[0].paragraphs[0], .apply[0]' "$fx/mailed" | paste -sd '|')" \
-    "See https://lnkd.in/x1, not or. Up 24.5/100.|Try."
+    "See https://lnkd.in/x1, not or. Up 24.5/100 in .NET.|Try."
 
   echo tok > "$fx/secret"; chmod 644 "$fx/secret"
   go array
