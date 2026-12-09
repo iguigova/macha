@@ -195,6 +195,7 @@ At Wayleadr, the Occupancy Service serves the rollups through an HTTP API.
 At Wayleadr, I published the Occupancy Service's API as an OpenAPI document, rendered by Swagger UI.
 At Wayleadr, the stack is Python on AWS Lambda, CDK, Aurora Postgres and a TypeScript/React 19 web app.
 At Wayleadr, I build AWS Lambda services in Python with Pydantic, SQLAlchemy and psycopg.
+At Wayleadr, I work on the TypeScript/React 19 web app.
 At Wayleadr, my work is split about 70% backend development and 30% infrastructure and operations.
 At Wayleadr, I review my teammates' pull requests.
 
@@ -322,6 +323,7 @@ At Bread & Butter, the authentication infrastructure managed sessions and cookie
 At Bread & Butter, I built role-based access control for a multi-tenant SaaS.
 At Bread & Butter, I reduced unit test runtime from 2+ hours to under 20 minutes.
 At Bread & Butter, I built comprehensive unit and user acceptance test suites enabling rapid deployments and easy onboarding of new providers.
+At Bread & Butter, I worked on React.
 At Bread & Butter, I built an Android Kotlin library.
 At Bread & Butter, I built a Shopify API integration.
 At Bread & Butter, I built an ElasticPath Cloud API POC.
@@ -361,6 +363,7 @@ At PointyHat, I delivered the undo/redo solution in 2 weeks.
 At PointyHat, the undo/redo solution was later repurposed as the auto-recovery mechanism.
 At PointyHat, server-side refactoring made responses up to 10x faster.
 At PointyHat, I compiled a set of procedures to cover feature testing.
+At PointyHat, I built the frontend in JavaScript.
 At PointyHat, I built an interactive grid component for metadata and data manipulation and reporting.
 At PointyHat, I built support for conflict analysis, French scene analysis, licensing, permissions and notifications.
 At PointyHat, I built a common interface for PayPal Website Payments Pro.
