@@ -63,12 +63,15 @@ The stack is not a requirement for me.
 I am more of a nerd: technically deep problems suit me better.
 I like technical challenges.
 I like working in a small team with one specific, unusual problem.
+I value ownership and autonomy in my work.
+I value a strong engineering culture and mentorship.
 I show my skill best through real work: a paid project, a take-home, or my published code.
 I am interested in trading and markets.
 I am interested in decentralized systems and user-owned data.
 I have been interested in actuarial studies.
 
 I work at a senior level.
+I describe my primary expertise as backend engineering.
 A role at any level suits me when the work matches my profile; its title need not say senior.
 I have 20+ years of experience building systems where correctness matters.
 I am a polyglot.
