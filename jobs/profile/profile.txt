@@ -199,7 +199,7 @@ At Wayleadr, I published the Occupancy Service's API as an OpenAPI document, ren
 At Wayleadr, the stack is Python on AWS Lambda, CDK, Aurora Postgres and a TypeScript/React 19 web app.
 At Wayleadr, I build AWS Lambda services in Python with Pydantic, SQLAlchemy and psycopg.
 At Wayleadr, I work on the TypeScript/React 19 web app.
-At Wayleadr, my work is split about 70% backend development and 30% infrastructure and operations.
+At Wayleadr, my work spans backend development, frontend, and infrastructure and operations, mostly backend.
 At Wayleadr, I review my teammates' pull requests.
 
 At Wayleadr, I took the Occupancy Service to production in Sep 2026.
