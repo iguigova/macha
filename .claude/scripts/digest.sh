@@ -172,15 +172,16 @@ check_links() {  # <answer file> <gathered.json> [<failed line>…]
 
 # --- print ---
 
-# A bullet for each highlight, its links after the sentence. A link with no
-# address is its title alone.
+# A bullet for each highlight with its links in a bullet under it, and a
+# blank line between highlights. A link with no address is its title alone.
 markdown() {  # <digest file>
   jq -r '
     def escaped: gsub("(?<c>[\\[\\]\\\\])"; "\\\(.c)");
     def target: gsub("\\("; "%28") | gsub("\\)"; "%29");
     def link: if .url == "" then .title else "[\(.title | escaped)](\(.url | target))" end;
+    def item: "- \(.sentence)" + (if .links == [] then "" else "\n  - " + (.links | map(link) | join(" · ")) end);
     (if .highlights == [] then "Nothing new since the last digest."
-     else .highlights[] | "- \(.sentence)" + (if .links == [] then "" else " " + (.links | map(link) | join(" · ")) end) end),
+     else .highlights | map(item) | join("\n\n") end),
     (.failed[] | "\n\(.)")' "$1"
 }
 
@@ -273,8 +274,12 @@ EOF
   kept() { find "$repo/digest" -name "$DATED""T*.json" | wc -l; }
   last_line() { tail -n 1 "$fx/$1"; }
 
-  local list="- See https://lnkd.in/x1, not or. Up 24.5/100 in .NET. [A \\[b\\]](https://news.example/1_%28a%29) · Evil · Script
-- A post. [Ann](https://www.linkedin.com/in/a/)
+  local list="- See https://lnkd.in/x1, not or. Up 24.5/100 in .NET.
+  - [A \\[b\\]](https://news.example/1_%28a%29) · Evil · Script
+
+- A post.
+  - [Ann](https://www.linkedin.com/in/a/)
+
 - No link."
   go ok
   tap_is "a run that lists exits 0 and keeps the digest" "$?$(kept)" 01
