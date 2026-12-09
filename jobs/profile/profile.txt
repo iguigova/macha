@@ -241,7 +241,7 @@ At Wayleadr, I fixed a customer's Genetec permit-list download, which timed out 
 At Wayleadr, I made Genetec's three permit reads answer from one query of the bookings valid now or starting within 24 hours.
 At Wayleadr, after my Genetec permit-list fix, the first permit list held 1,561 permits and built in 5.7 s.
 At Wayleadr, I caught an AI reading of camera logs that took a clearance flag for a denial and would have reported 1,003 of 2,300 reads denied; the line that sets the flag showed it marks only a known direction.
-At Wayleadr, the camera denials were 3 in 186 vehicle passes, each a plate read one character short.
+At Wayleadr, I measured why cars with valid bookings were refused at a gate: 3 denials in 186 vehicle passes, each a plate the camera read one character short, so the fix was on the camera side, not in our sync.
 
 At Flourish Software (Jan 2025–Jan 2026), my title was Backend Engineer.
 At Flourish, I worked on a regulatory compliance platform.
