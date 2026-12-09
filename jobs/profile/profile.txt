@@ -179,6 +179,7 @@ At Wayleadr, our Claude Code tooling keeps a session journal written by one scri
 At Wayleadr, our Claude Code tooling has Jira and Confluence access.
 At Wayleadr, my teammates use the Claude Code tooling I built.
 I give a repeated step to a tested script, not to the model.
+What annoys me most about coding agents is that they break rules they have in their context.
 At Wayleadr, I built the CI/CD for our RAG platform: tests gate each OIDC deploy to staging and production, and each pull request gets its own preview stack.
 At Wayleadr, I run code audits as parallel read-only subagents.
 I use MCP servers with Claude Code every day, such as Playwright, Jira and Confluence.
@@ -239,6 +240,8 @@ At Wayleadr, I built a lockout for SMS gate codes: 5 wrong codes in 15 minutes r
 At Wayleadr, I fixed a customer's Genetec permit-list download, which timed out at API Gateway's 29-second limit.
 At Wayleadr, I made Genetec's three permit reads answer from one query of the bookings valid now or starting within 24 hours.
 At Wayleadr, after my Genetec permit-list fix, the first permit list held 1,561 permits and built in 5.7 s.
+At Wayleadr, I caught an AI reading of camera logs that took a clearance flag for a denial and would have reported 1,003 of 2,300 reads denied; the line that sets the flag showed it marks only a known direction.
+At Wayleadr, the camera denials were 3 in 186 vehicle passes, each a plate read one character short.
 
 At Flourish Software (Jan 2025–Jan 2026), my title was Backend Engineer.
 At Flourish, I worked on a regulatory compliance platform.
@@ -489,6 +492,7 @@ I am more of a doer than a watcher of sports.
 My proudest achievement for security is the Bread & Butter auth infrastructure.
 My proudest achievement for scale is the Vivonet payment refactor.
 My proudest achievement for technical elegance is the FIFF algorithm.
+Of my public work, I am proudest of dotclaude, my Claude Code setup: https://github.com/iguigova/dotclaude
 The hardest technical problem I solved was the Vivonet refactor.
 The hard part of the Vivonet refactor was state management and error-handling consolidation.
 I hold a motorcycle training certificate (ProRide, Vancouver, 2010).
