@@ -102,8 +102,9 @@ A freelance or contract posting is a job: it is found and applied to as one.
 ## The digest
 
 `/digest` lists the highlights of the news and the LinkedIn feed in the
-session, a bullet each: one sentence with its links. `.claude/scripts/digest.sh`
-runs it and holds the prompt; its `--help` states each step and each failure.
+session under News, From LinkedIn and Science, a bullet each: one sentence
+with its links. `.claude/scripts/digest.sh` runs it and holds the prompt; its
+`--help` states each step and each failure.
 
 The news comes from the RSS feeds `.claude/skills/digest/sources.tsv` lists,
 world, tech and science outlets across countries and owners, read by

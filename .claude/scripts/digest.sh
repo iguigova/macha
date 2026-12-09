@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # digest.sh — print the highlights of the news and the user's LinkedIn feed as
-# a Markdown list: one sentence each, with its links.
+# Markdown lists under News, From LinkedIn and Science: one sentence each, with
+# its links.
 #
 # A run:
 #   1. gathers, with no AI: feed_fetch.py reads skills/digest/sources.tsv since
@@ -32,7 +33,8 @@ DIGEST="$ROOT/digest"
 KEEP_DAYS=14
 DATED='[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
 SCHEMA='{"type":"object","additionalProperties":false,"required":["highlights"],"properties":{
-  "highlights":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["sentence","links"],"properties":{
+  "highlights":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["section","sentence","links"],"properties":{
+    "section":{"enum":["news","linkedin","science"]},
     "sentence":{"type":"string","minLength":1},
     "links":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["title","url"],
       "properties":{"title":{"type":"string","minLength":1},"url":{"type":"string"}}}}}}}}}'
@@ -78,6 +80,8 @@ Staying unbiased: use neutral words, and never present an opinion as fact.
 
 The result is "highlights", the most important first. It is empty when nothing
 is new. Each one is:
+- section: "science" for a science story, "linkedin" for posts, "news" for any
+  other story. A highlight that joins a story and posts takes the story's.
 - sentence: one plain sentence that gives the point itself, not what a piece
   is about, so the reader need not open the link. Say it as you would to a
   colleague. Posts and stories on the same point share one highlight. Plain
@@ -172,15 +176,18 @@ check_links() {  # <answer file> <gathered.json> [<failed line>…]
 
 # --- print ---
 
-# A bullet for each highlight, its links after the sentence. A link with no
-# address is its title alone.
+# A heading for each section that has highlights, then a bullet for each, its
+# links after the sentence. A link with no address is its title alone.
 markdown() {  # <digest file>
   jq -r '
     def escaped: gsub("(?<c>[\\[\\]\\\\])"; "\\\(.c)");
     def target: gsub("\\("; "%28") | gsub("\\)"; "%29");
     def link: if .url == "" then .title else "[\(.title | escaped)](\(.url | target))" end;
+    def item: "- \(.sentence)" + (if .links == [] then "" else " " + (.links | map(link) | join(" · ")) end);
+    def heading: {news: "News", linkedin: "From LinkedIn", science: "Science"}[.];
+    def section($s): [.highlights[] | select(.section == $s) | item] | select(. != []) | "## \($s | heading)\n" + join("\n");
     (if .highlights == [] then "Nothing new since the last digest."
-     else .highlights[] | "- \(.sentence)" + (if .links == [] then "" else " " + (.links | map(link) | join(" · ")) end) end),
+     else [section("news", "linkedin", "science")] | join("\n\n") end),
     (.failed[] | "\n\(.)")' "$1"
 }
 
@@ -258,11 +265,11 @@ EOF
   chmod +x "$fx/bin/"* "$scripts/"*
   cat > "$fx/answer" <<'EOF'
 {"highlights":[
-  {"sentence":"See https://lnkd.in/x1, not https://evil.example/a?b (www.evil.example) or evil.example/z.\nUp 24.5/100 in .NET.",
+  {"section":"news","sentence":"See https://lnkd.in/x1, not https://evil.example/a?b (www.evil.example) or evil.example/z.\nUp 24.5/100 in .NET.",
    "links":[{"title":"A [b]","url":"https://news.example/1_(a)"},{"title":"Evil","url":"https://evil.example/1"},
             {"title":"Script","url":"javascript:alert(1)"}]},
-  {"sentence":"A post.","links":[{"title":"Ann https://evil.example/t","url":"https://www.linkedin.com/in/a/"}]},
-  {"sentence":"No link.","links":[]}]}
+  {"section":"linkedin","sentence":"A post.","links":[{"title":"Ann https://evil.example/t","url":"https://www.linkedin.com/in/a/"}]},
+  {"section":"news","sentence":"No link.","links":[]}]}
 EOF
   go() {  # <fake> [VAR=value…]
     rm -rf "$fx"/{calls,prompt*,args,out,err} "$repo/digest"
@@ -273,12 +280,15 @@ EOF
   kept() { find "$repo/digest" -name "$DATED""T*.json" | wc -l; }
   last_line() { tail -n 1 "$fx/$1"; }
 
-  local list="- See https://lnkd.in/x1, not or. Up 24.5/100 in .NET. [A \\[b\\]](https://news.example/1_%28a%29) · Evil · Script
-- A post. [Ann](https://www.linkedin.com/in/a/)
-- No link."
+  local list="## News
+- See https://lnkd.in/x1, not or. Up 24.5/100 in .NET. [A \\[b\\]](https://news.example/1_%28a%29) · Evil · Script
+- No link.
+
+## From LinkedIn
+- A post. [Ann](https://www.linkedin.com/in/a/)"
   go ok
   tap_is "a run that lists exits 0 and keeps the digest" "$?$(kept)" 01
-  tap_is "each highlight is a sentence and its links, and an address not gathered is removed" "$(cat "$fx/out")" "$list"
+  tap_is "highlights are grouped under their sections in order, each a sentence and its links, and an address not gathered is removed" "$(cat "$fx/out")" "$list"
   tap_is "claude starts in digest/" "$(cat "$fx/cwd")" "$repo/digest"
   tap_is "claude is restricted to Read and WebFetch" "$(head -n 8 "$fx/args" | paste -sd ' ')" \
     "-p --restricted --strict-mcp-config --tools Read,WebFetch --allowedTools WebFetch --json-schema"
@@ -306,7 +316,7 @@ EOF
     "digest.sh: News wasn't read: 4 of 4 feeds failed. LinkedIn wasn't read: linkedin_read.sh: login wall."
 
   go "bad ok"
-  tap_is "a failed claude is retried with everything" "$?$(calls)$(grep -cx -e '- news.json' "$fx/prompt2")$(last_line out)" "021- No link."
+  tap_is "a failed claude is retried with everything" "$?$(calls)$(grep -cx -e '- news.json' "$fx/prompt2")$(last_line out)" "021- A post. [Ann](https://www.linkedin.com/in/a/)"
   go "bad exit ok"
   tap_is "a second failure is retried with LinkedIn alone, and says news is missing" \
     "$?$(calls)$(grep -cx -e '- news.json' "$fx/prompt3") $(last_line out)" "030 News is missing: the highlights could only be written without it."
