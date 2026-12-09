@@ -375,7 +375,6 @@ At Klein, I volunteered on the Content Management Committee.
 
 At Vivonet (2007–2008), my title was Software Engineer.
 At Vivonet, I refactored the Halo payment processing platform.
-At Vivonet, I rescued the Halo payment platform refactor.
 At Vivonet, I replaced the Halo platform's scattered transaction state with one explicit state machine.
 At Vivonet, the Halo platform handled millions of transactions per month.
 At Vivonet, I reduced complexity.
