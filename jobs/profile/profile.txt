@@ -208,6 +208,7 @@ At Wayleadr, I took the Occupancy Service to production in Sep 2026.
 At Wayleadr, I ran the Occupancy Service cutover in phases.
 At Wayleadr, I built parity checks against the legacy system before the cutover.
 At Wayleadr, the Occupancy Service cutover caused no downtime and no customer-facing incidents.
+Looking back on the Occupancy Service, I would start it from a written spec in OpenSpec.
 At Wayleadr, over the last measured week, AMAG and sensor data matched the legacy system on 7 of 7 days; a third source, gateworks, matched on 4 of 7.
 
 At Wayleadr, I built the AMAG access-control integration.
