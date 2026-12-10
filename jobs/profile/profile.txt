@@ -13,6 +13,7 @@ My LinkedIn is https://www.linkedin.com/in/iguigova/
 My GitHub is https://github.com/iguigova.
 I am a GitHub Arctic Code Vault Contributor.
 My GitHub site, https://iguigova.github.io, lists my notable repositories.
+My project pages on iguigova.github.io meet WCAG AA in both light and dark themes.
 My website is https://urgh.weebly.com/.
 My website is titled "Urgh! A Coding War".
 My website holds tech articles and resources.
@@ -374,6 +375,7 @@ At PointyHat, I built the frontend in JavaScript.
 At PointyHat, I built an interactive grid component for metadata and data manipulation and reporting.
 At PointyHat, I built support for conflict analysis, French scene analysis, licensing, permissions and notifications.
 At PointyHat, I built a common interface for PayPal Website Payments Pro.
+At PointyHat, I integrated with Stripe.
 
 At Klein Systems Group (2008–2010), my title was Software Engineer.
 At Klein, I expanded KleinPort.
