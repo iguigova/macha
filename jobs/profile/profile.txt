@@ -208,6 +208,7 @@ At Wayleadr, I took the Occupancy Service to production in Sep 2026.
 At Wayleadr, I ran the Occupancy Service cutover in phases.
 At Wayleadr, I built parity checks against the legacy system before the cutover.
 At Wayleadr, the Occupancy Service cutover caused no downtime and no customer-facing incidents.
+At Wayleadr, the Occupancy Service's original design missed some edge cases, such as outage recovery.
 Looking back on the Occupancy Service, I would start it from a written spec in OpenSpec, so its behaviour and API would be agreed and reviewed before any code was written.
 At Wayleadr, over the last measured week, AMAG and sensor data matched the legacy system on 7 of 7 days; a third source, gateworks, matched on 4 of 7.
 
@@ -287,6 +288,7 @@ At Flourish, the Zapier integration has 36 triggers, 19 actions and 13 searches.
 At Flourish, I moved the Zapier integration from basic auth to API-key auth.
 At Flourish, I integrated the BarTender Cloud API using OAuth2 for automated label printing.
 At Flourish, I built the BarTender label-printing integration end to end.
+At Flourish, facilities started using the BarTender label-printing integration.
 At Flourish, I wrote the BarTender integration's Go service, which stores its integration records in DynamoDB.
 At Flourish, I built the BarTender integration's Angular UI.
 At Flourish, the BarTender integration manages printers and print jobs.
