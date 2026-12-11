@@ -197,6 +197,7 @@ At Wayleadr, other engineers contributed to the Occupancy Service.
 At Wayleadr, the Occupancy Service collects occupancy events from access-control systems, sensors and bookings.
 At Wayleadr, the Occupancy Service rolls the occupancy events up.
 At Wayleadr, the Occupancy Service serves the rollups through an HTTP API.
+At Wayleadr, the Occupancy Service processes occupancy events idempotently, so a replayed event is counted once.
 At Wayleadr, I published the Occupancy Service's API as an OpenAPI document, rendered by Swagger UI.
 At Wayleadr, the stack is Python on AWS Lambda, CDK, Aurora Postgres and a TypeScript/React 19 web app.
 At Wayleadr, I build AWS Lambda services in Python with Pydantic, SQLAlchemy and psycopg.
