@@ -94,7 +94,7 @@ I have 2+ years of Angular experience.
 I have 2+ years of Node.js experience.
 I rate my Node.js skill as intermediate.
 I have 5+ years of Delphi/Pascal experience from Klein and earlier roles.
-I have 3+ years of C++ experience.
+I have 3+ years of C++ experience from university and school.
 I have managed memory by hand in C++.
 I have 1 year of Haskell experience from personal projects.
 I have 1 year of Clojure experience from personal projects.
