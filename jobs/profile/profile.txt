@@ -184,6 +184,7 @@ At Wayleadr, our Claude Code skills and commands wrap tested scripts behind a se
 At Wayleadr, our Claude Code tooling keeps a session journal written by one script.
 At Wayleadr, our Claude Code tooling has Jira and Confluence access.
 At Wayleadr, my teammates use the Claude Code tooling I built.
+At Wayleadr, the Claude Code tooling I built automates and standardizes the research and development of the product.
 I give a repeated step to a tested script, not to the model.
 What annoys me most about coding agents is that they break rules they have in their context.
 At Wayleadr, I built the CI/CD for our RAG platform: tests gate each OIDC deploy to staging and production, and each pull request gets its own preview stack.
