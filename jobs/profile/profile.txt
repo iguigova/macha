@@ -298,7 +298,10 @@ At Flourish, the BarTender integration manages printers and print jobs.
 At Flourish, the BarTender integration checks its connection.
 At Flourish, the BarTender integration prints product labels singly and in bulk.
 At Flourish, the BarTender integration prints retail METRC IDs on labels.
+At Flourish, I added label template duplication to the label designer.
+At Flourish, I built retail delivery route cancellation that voids the compliance manifest.
 At Flourish, I added REST endpoints to the external API in Go and MySQL: inventory adjustments, bills of materials, work orders, harvests and plant groups.
+At Flourish, I added fulfillment type, birthday and customer group details to the external API's discounts endpoint.
 At Flourish, I added Postman collections for the external API.
 At Flourish, I used and extended the Data Fix CLI, a Go tool with 50+ commands for production data corrections.
 At Flourish, I extended the Python service that parses lab-certificate PDFs for regulatory compliance.
