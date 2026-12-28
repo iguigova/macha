@@ -2,7 +2,6 @@
    word search with its facts, and the table of outlets. */
 
 :root {
-  --line: light-dark(#767676, #8a8a8a);
   --mark: light-dark(#fde7d4, #4a2a10);
 }
 
