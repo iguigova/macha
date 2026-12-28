@@ -114,6 +114,7 @@ At Wayleadr, I build features and fixes in the Rails platform.
 At Wayleadr, I wrote Sidekiq workers in the Rails platform.
 At Wayleadr, I wrote Pundit authorization policies in the Rails platform.
 At Wayleadr, I write RSpec specs for the Rails platform.
+At Wayleadr, I write pytest tests for our Python Lambda services.
 At Wayleadr, in the Rails platform I built scheduled team moves for parking permits.
 At Wayleadr, in the Rails platform I built the mobile app's checkout for pending permits.
 At Wayleadr, the Rails platform runs on Heroku.
