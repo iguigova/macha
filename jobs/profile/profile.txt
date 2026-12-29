@@ -170,9 +170,11 @@ I have used OpenTelemetry.
 At Wayleadr, we started using Datadog in 2026.
 At Wayleadr, the Rails platform reports APM traces to Datadog.
 I am on call at Wayleadr.
+At Wayleadr, on-call alerts page me through PagerDuty.
 At Wayleadr, I write blameless post-mortems for incidents.
 I have about 1 year of Kubernetes experience, from Flourish.
 At Flourish, I deployed our services to Kubernetes.
+At Flourish, our Kubernetes deploys ran through ArgoCD.
 I have some experience with R from personal projects.
 I studied networking at university.
 I have used Tailscale.
