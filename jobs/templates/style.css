@@ -1,6 +1,9 @@
 /* The print layout of the resume and cover letter. Their colours and fonts
    come from brand.css, the base style, at ~/src/oceanhue/brand.css, imported
    into a layer, so every rule here wins over it.
+   The words are the content here, so there is no picture: the look is the
+   brand's type, colours and rules, and the text stays plain for the programs
+   that read applications.
    This file holds only the page sizes and the layout, and prints in the
    light theme whatever theme the machine prefers. */
 @import url("../../../brand.css") layer(brand);
@@ -11,30 +14,30 @@ body {
   margin: 0; padding-bottom: 30pt;
   font-size: 9.3pt; line-height: 1.42; color: var(--ink);
 }
-a { color: var(--link); text-decoration: none; }
 p { margin: 0; max-width: none; }
 
 header { display: flex; justify-content: space-between; align-items: flex-end;
   padding-bottom: 8pt; border-bottom: 3pt solid var(--rule); margin-bottom: 12pt; }
 h1 { font-size: 24pt; font-weight: 400; margin: 0; line-height: 1; }
 .tagline { color: var(--muted); margin-top: 5pt; font-size: 9.5pt; }
+.contact a { text-decoration: none; }
 .contact { font-size: 8.3pt; color: var(--muted); text-align: right; line-height: 1.55; }
 
 section { display: grid; grid-template-columns: 0.95in 1fr; column-gap: 0.18in; margin-bottom: 11pt; }
-h2 { font-size: 8.8pt; font-weight: 400; color: var(--link); margin: 0;
+h2 { font-size: 9.8pt; font-weight: 400; margin: 0;
   padding: 0 0 2pt; letter-spacing: normal; border-bottom: 1px solid var(--hair); align-self: start; }
 
 .entry { margin-bottom: 6.5pt; }
 .entry:last-child { margin-bottom: 0; }
 .row { display: flex; justify-content: space-between; gap: 8pt; }
-.org { font-weight: 700; }
+.org { font: 700 10pt var(--head); }
 .role { color: var(--muted); }
 .when { color: var(--muted); font-size: 8.3pt; white-space: nowrap; }
 ul { margin: 1.5pt 0 0; padding-left: 11pt; max-width: none; }
 li { margin-bottom: 2pt; }
 li::marker { color: var(--rule); }
 dl { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 10pt; row-gap: 3pt; }
-dt { font-weight: 700; }
+dt { font: 700 9.3pt/1.42 var(--head); }
 dd { margin: 0; }
 
 footer { position: fixed; left: 0; right: 0; bottom: 0; }

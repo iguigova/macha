@@ -11,7 +11,7 @@
 <script src="../analytics.js"></script>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap spread">
   <header>
     <div>
       <h1>macha</h1>
@@ -20,80 +20,48 @@
   </header>
 
   <main>
+    <section class="stage" aria-labelledby="match">
+      <h2 class="sr" id="match">A word from a posting, met by facts</h2>
+      <form id="find" class="find" role="search">
+        <label for="word">A word from a job posting</label>
+        <input id="word" type="search" value="Go" autocomplete="off" spellcheck="false">
+      </form>
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <div id="facts" class="facts" tabindex="0" role="region" aria-label="The facts that mention it"></div>
+    </section>
+
+    <div class="support">
+      <section>
+        <h2>One file of facts</h2>
+        <p>Every resume, letter and answer is written from <a href="https://github.com/iguigova/macha/blob/main/jobs/profile/profile.txt">my profile</a>, one fact to a line. These are its work facts, read as you open the page.</p>
+      </section>
+      <section>
+        <h2>Nothing is made up</h2>
+        <p>Type a word the profile doesn’t have, such as COBOL. In an application that’s a gap, never a sentence.</p>
+      </section>
+    </div>
+
     <section>
-      <h2>What it is</h2>
-      <div>
-        <p>A set of Claude Code skills that apply to jobs. Every resume, cover
-          letter and form answer is written for the job at hand, from one
-          file of facts about the person applying,
-          <a href="https://github.com/iguigova/macha/blob/main/jobs/profile/profile.txt"><code>profile.txt</code></a>.
-          One fact sits on one line, and each fact is written once.</p>
-        <ul>
-          <li><strong>Nothing is made up.</strong> Every claim in every
-            document comes from a line of the profile. A requirement that no
-            line covers is listed as a gap, never turned into a sentence.</li>
-          <li><strong>The profile learns.</strong> When a job asks for
-            something the profile doesn't say, macha asks. The answer goes
-            into the profile and is committed before any document uses it.
-            Corrections go the same way.</li>
-          <li><strong>The profile stays honest.</strong> After every run, it
-            is checked for lines that contradict each other, facts said
-            twice, lines that hold two facts, words that read as a limit,
-            and copies outside the file. The check finds the problem; the
-            person says what is true.</li>
-          <li><strong>No application goes out without a yes.</strong> The person
-            approves twice: the drafts before the form is filled, and the
-            filled form before it is sent.</li>
-          <li><strong>A listing is a lead, the posting is the fact.</strong>
-            Every job is checked open at its source and against every
-            posting already seen, before it is offered.</li>
-          <li><strong>Every job is a note.</strong> It sits in the journal's
-            queue while it waits and is closed with what happened: applied,
-            found closed, or skipped and why.</li>
-        </ul>
-      </div>
+      <h2>From a posting to an application</h2>
+      <ol class="steps">
+        <li><h3>Read</h3><p>The whole posting, open at its source.</p></li>
+        <li><h3>Ask</h3><p>For any fact it weighs that the profile lacks. The answer goes into the profile.</p></li>
+        <li><h3>Draft</h3><p>A gap analysis, a one-page resume and a letter. A second reviewer checks that it sounds like you.</p></li>
+        <li class="you"><h3>You approve</h3><p>The drafts, or you revise them.</p></li>
+        <li><h3>Fill</h3><p>The form, with every value read back.</p></li>
+        <li class="you"><h3>You approve</h3><p>The form. Only then is it sent.</p></li>
+        <li><h3>Close</h3><p>The job’s note, with what happened.</p></li>
+      </ol>
+      <p><code>/job:apply</code> takes one job from the queue, or searches when the queue is empty: first the boards of small companies behind open-source projects and unusual problems, where few people look, then company boards, HN Who’s Hiring, remote job boards and LinkedIn.</p>
     </section>
 
     <section>
-      <h2>How it works</h2>
-      <div>
-        <p><code>/job:apply</code> takes one job from the queue, or searches
-          when the queue is empty. The search starts with the boards of
-          small companies behind open-source projects and unusual problems,
-          where few people look, then company boards, HN Who's Hiring,
-          remote job boards and LinkedIn. Then:</p>
-        <ol class="flow">
-          <li><span class="step">Read</span> the posting, all of it.</li>
-          <li><span class="step">Ask</span> for any fact it weighs that the
-            profile lacks, and write the answer to the profile.</li>
-          <li><span class="step">Draft</span> a gap analysis, a one-page
-            resume and a cover letter, then reread them as the hiring
-            manager would. A second reviewer, one that didn't write the
-            letter, checks that it sounds like you.</li>
-          <li class="you"><span class="step">You approve</span> the drafts,
-            or revise them.</li>
-          <li><span class="step">Fill</span> the form: the PDFs, the answers,
-            every value read back.</li>
-          <li class="you"><span class="step">You approve</span> the form,
-            and only then is it sent.</li>
-          <li><span class="step">Close</span> the job's note with what
-            happened, and check the profile.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section>
-      <h2>Try it</h2>
-      <div>
-        <p>These are the profile's work facts, the lines that start with an
-          employer, read live from the repo. Type a word from a job posting
-          to see the facts a resume could draw on.</p>
-        <form id="find" class="find" role="search">
-          <label for="word">A word from a posting</label>
-          <input id="word" type="search" value="Go" autocomplete="off" spellcheck="false">
-        </form>
-        <p id="summary" class="summary" aria-live="polite"></p>
-        <div id="facts" class="facts"></div>
+      <h2>What keeps it honest</h2>
+      <div class="captions">
+        <div><h3>The profile learns</h3><p>A new fact is committed before any document uses it. A correction goes the same way.</p></div>
+        <div><h3>It’s checked after every run</h3><p>For lines that contradict each other, facts said twice, and copies outside the file. The check finds the problem, and the person says what is true.</p></div>
+        <div><h3>A listing is only a lead</h3><p>Every job is checked open at its source, and against every posting already seen.</p></div>
+        <div><h3>Every job is a note</h3><p>It waits in the journal’s queue and is closed as applied, found closed, or skipped and why.</p></div>
       </div>
     </section>
 
@@ -140,15 +108,10 @@ cd macha &amp;&amp; claude
 
     <section>
       <h2>Edges</h2>
-      <div>
-        <ul>
-          <li>It runs in Claude Code, with a person at both approvals. It
-            never sends an application on its own.</li>
-          <li>A site behind a login stops the run until you log in once.
-            The login is saved for every later run.</li>
-          <li>LinkedIn's feed carries no post IDs, so the digest links a post
-            to its author's recent posts.</li>
-        </ul>
+      <div class="captions">
+        <div><h3>It needs a person</h3><p>It runs in Claude Code, with someone at both approvals. It never sends an application on its own.</p></div>
+        <div><h3>It stops at a login</h3><p>Until you log in once. The login is saved for every later run.</p></div>
+        <div><h3>LinkedIn has no post links</h3><p>Its feed carries no post IDs, so the digest links a post to its author’s recent posts.</p></div>
       </div>
     </section>
   </main>

@@ -1,25 +1,20 @@
 /* The page's own rules, over brand.css: the steps of an application, the
    word search with its facts, and the table of outlets. */
 
-.flow { padding-left: 1.4em; }
-.flow li { margin: 4px 0; }
-.flow .step { font-weight: 700; }
-.flow li.you { padding: 2px 8px; border-left: 3px solid var(--link); }
+.steps .you { border-top: 3px solid var(--link); margin-top: -3px; }
 
-.find { display: flex; flex-direction: column; gap: 2px; max-width: 320px; }
-input {
-  min-height: 44px; padding: 0 10px; font: inherit; color: var(--ink); background: var(--bg);
-  border: 1px solid var(--line); border-radius: 3px;
-}
+/* The word is the picture's subject, so it is set large. */
+.find { display: grid; gap: 4px; justify-items: start; }
+.find input { font: 400 clamp(32px, 6cqi, 56px)/1.1 var(--head); color: var(--title); width: min(100%, 420px); }
+.stage .summary { margin: 14px 0; font-weight: 700; }
+.outlets-summary { font-weight: 700; }
 
-.summary { margin: 16px 0 8px; font-weight: 700; }
-
-.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
-.employer { border: 1px solid var(--hair); border-radius: 3px; padding: 10px 12px; min-width: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 4px 36px;
+  max-height: 460px; overflow-y: auto; }
+.employer { border-top: 1px solid var(--hair); padding: 10px 0; min-width: 0; }
 .employer h3 { margin: 0 0 4px; }
 .employer ul { margin: 0; padding-left: 1.2em; }
 
-.scroll { overflow-x: auto; }
 .outlets { border-collapse: collapse; font-size: 14px; }
 .outlets th, .outlets td { padding: 4px 10px 4px 0; text-align: left; border-bottom: 1px solid var(--hair); }
 .outlets th { color: var(--muted); font-weight: 400; }
