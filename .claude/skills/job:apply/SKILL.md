@@ -2,7 +2,7 @@
 name: job:apply
 description: Apply to one job, from its link or the queue; an empty queue is filled by a search first
 argument-hint: "[<job-url> | <job-id> | reply <job-id> <what happened>]   (default: the oldest queued job)"
-allowed-tools: mcp__playwright__*, WebSearch, WebFetch, Bash(curl *), Bash(jq *), Read, Write, Edit, Bash(google-chrome *), Bash(pdfinfo *), Bash(pdftotext *), Bash(pdftoppm *), Bash(test *), Bash(exit *), Bash(~/.claude/scripts/tooling_commit.sh *), Bash(~/.claude/scripts/journal.sh *), Bash(~/.claude/scripts/journal_queue.sh *), Bash(journal_queue.sh *), Bash(.claude/scripts/job_board.sh *), Bash(job_board.sh *), Bash(.claude/scripts/job_log.py *), Bash(.claude/scripts/profile_lint.sh *), Bash(.claude/scripts/apply_mail.py *), Agent, AskUserQuestion
+allowed-tools: mcp__playwright__*, WebSearch, WebFetch, Bash(curl *), Bash(jq *), Read, Write, Edit, Bash(~/.claude/scripts/tooling_commit.sh *), Bash(~/.claude/scripts/journal.sh *), Bash(~/.claude/scripts/journal_queue.sh *), Bash(journal_queue.sh *), Bash(.claude/scripts/job_board.sh *), Bash(job_board.sh *), Bash(.claude/scripts/job_log.py *), Bash(.claude/scripts/profile_lint.sh *), Bash(.claude/scripts/apply_mail.py *), Bash(.claude/scripts/one_page_pdf.sh *), Agent, AskUserQuestion
 ---
 
 Apply to one job: $ARGUMENTS. Read `.claude/skills/job:apply/steps.md`

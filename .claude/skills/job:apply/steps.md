@@ -73,18 +73,15 @@ content in this markup:
 Print each, named for the user: `<Name>` is the profile's name with its
 spaces removed, and `<Doc>` the document, such as `Resume`.
 ```bash
-test -r ~/src/oceanhue/brand.css || { echo "no ~/src/oceanhue/brand.css: the PDFs would print unstyled" >&2; exit 1; }
-cd ~/src/oceanhue/macha/out
-google-chrome --headless --no-pdf-header-footer \
-  --print-to-pdf=$PWD/<Name>_<Doc>.pdf file://$PWD/<doc>.html
+.claude/scripts/one_page_pdf.sh out/<doc>.html out/<Name>_<Doc>.pdf
 ```
-`pdfinfo` must report no more pages than Application formats allows; when
-it reports more, `pdftotext -f <first page over>` shows what spilled. Fit
+It exits 1 with the text that ran past the first page. Fit
 by balance: reword a line that leaves one word on the next, then adjust
 spacing in the stylesheet; a fact the posting weighs is never dropped to
-fit. Check the look with `pdftoppm -png` before going on: no line ends
-with a lone word, and the space is even down to the footer. `out/` holds
-only the current application and is overwritten each run.
+fit. On 0 it prints the path of the page's picture. Read it before going
+on: no line ends with a lone word, and the space is even down to the
+footer. `out/` holds only the current application and is overwritten each
+run.
 
 ## Update the profile
 

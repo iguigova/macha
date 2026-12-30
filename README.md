@@ -41,7 +41,8 @@ For each job, `/job:apply` reads the job, drafts a gap analysis, a one-page resu
 cover letter, and pauses for approval. Before that pause, the `voice`
 skill checks the letter and every free-form answer: a reviewer that
 didn't write them reads them against My voice in the credo, the Job
-application voice and texts the user liked or rejected. It then renders the PDFs into `out/`,
+application voice and texts the user liked or rejected. It then renders the PDFs into `out/`
+with `.claude/scripts/one_page_pdf.sh`, which refuses one longer than a page,
 fills the form, and pauses again before submitting. A posting that takes
 applications by email gets one, sent from the user's address by
 `.claude/scripts/apply_mail.py` with a Gmail app password in
